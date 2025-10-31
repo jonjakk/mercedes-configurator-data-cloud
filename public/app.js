@@ -43,8 +43,21 @@ window.addEventListener('DOMContentLoaded', function() {
         cookieBanner.style.display = 'none';
       }
 
-      // Data Cloud consent will be handled by the sitemap
-      // The sitemap listens to this button click and sends the consent event
+      // Send consent to Data Cloud if SDK is available
+      if (typeof SalesforceInteractions !== 'undefined' && SalesforceInteractions.updateConsents) {
+        try {
+          SalesforceInteractions.updateConsents({
+            purpose: 'Tracking',
+            provider: 'Mercedes Configurator Demo',
+            status: 'OptIn'
+          });
+          console.log('✓ Consent sent to Data Cloud');
+        } catch (error) {
+          console.error('Error sending consent to Data Cloud:', error);
+        }
+      } else {
+        console.warn('Data Cloud SDK not ready for consent update');
+      }
     });
   }
 
@@ -56,6 +69,20 @@ window.addEventListener('DOMContentLoaded', function() {
 
       if (cookieBanner) {
         cookieBanner.style.display = 'none';
+      }
+
+      // Send opt-out consent to Data Cloud if SDK is available
+      if (typeof SalesforceInteractions !== 'undefined' && SalesforceInteractions.updateConsents) {
+        try {
+          SalesforceInteractions.updateConsents({
+            purpose: 'Tracking',
+            provider: 'Mercedes Configurator Demo',
+            status: 'OptOut'
+          });
+          console.log('✓ Opt-out consent sent to Data Cloud');
+        } catch (error) {
+          console.error('Error sending opt-out consent to Data Cloud:', error);
+        }
       }
     });
   }
@@ -198,7 +225,8 @@ window.addEventListener('DOMContentLoaded', function() {
       console.log('Car name:', carName);
 
       // Add click listener for finish configuration
-      primaryButton.addEventListener('click', function() {
+      primaryButton.addEventListener('click', function(event) {
+        event.preventDefault(); // Prevent default action
         console.log('Finish Configuration clicked for:', carName);
 
         // Create and show success popup
@@ -206,6 +234,14 @@ window.addEventListener('DOMContentLoaded', function() {
 
         // Data Cloud finish event will be handled by the sitemap
         // The sitemap listens to this button click
+
+        // Redirect to completion page after a short delay
+        setTimeout(function() {
+          const vehicleName = carName || 'Mercedes-Benz Vehicle';
+          const redirectUrl = '/configuration-complete.html?vehicle=' + encodeURIComponent(vehicleName);
+          console.log('Redirecting to:', redirectUrl);
+          window.location.href = redirectUrl;
+        }, 1500); // 1.5 second delay to show the popup
       });
     } else {
       console.warn('Primary button not found on configurator page');

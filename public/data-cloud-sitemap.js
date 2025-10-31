@@ -5,16 +5,26 @@
 
 console.log('Loading Data Cloud Sitemap Configuration');
 
-// Wait for SDK to be available
-(function() {
-  // Check if SDK is loaded
-  if (typeof SalesforceInteractions === 'undefined') {
-    console.warn('SalesforceInteractions SDK not loaded yet, retrying...');
-    setTimeout(arguments.callee, 100);
-    return;
-  }
+// Wait for SDK to be available with timeout
+(function waitForSDK() {
+  let retryCount = 0;
+  const maxRetries = 50; // 5 seconds total (50 * 100ms)
 
-  console.log('✓ SalesforceInteractions SDK detected');
+  function checkSDK() {
+    retryCount++;
+
+    // Check if SDK is loaded
+    if (typeof SalesforceInteractions === 'undefined') {
+      if (retryCount < maxRetries) {
+        setTimeout(checkSDK, 100);
+        return;
+      } else {
+        console.error('SalesforceInteractions SDK failed to load after 5 seconds');
+        return;
+      }
+    }
+
+    console.log('✓ SalesforceInteractions SDK detected');
 
   // Initialize the SDK
   SalesforceInteractions.init({
@@ -364,6 +374,30 @@ console.log('Loading Data Cloud Sitemap Configuration');
     };
 
     /**
+     * Configuration Complete Page
+     */
+    const completionPage = {
+      name: 'configuration_complete',
+      isMatch: function() {
+        return window.location.pathname.includes('configuration-complete.html');
+      },
+
+      // Track page view as conversion/completion
+      interaction: {
+        name: 'Configuration Journey Complete',
+        catalogObject: {
+          type: 'Conversion',
+          id: 'configuration-complete',
+          attributes: {
+            name: 'Demo Configuration Journey Finished',
+            type: 'Journey Completion',
+            timestamp: new Date().toISOString()
+          }
+        }
+      }
+    };
+
+    /**
      * Default Page Configuration
      */
     const pageTypeDefault = {
@@ -383,7 +417,8 @@ console.log('Loading Data Cloud Sitemap Configuration');
         eqe300Page,
         g580Page,
         amgEqe53Page,
-        maybachGls600Page
+        maybachGls600Page,
+        completionPage
       ]
     };
 
@@ -401,4 +436,8 @@ console.log('Loading Data Cloud Sitemap Configuration');
     console.error('Error initializing Data Cloud SDK:', error);
   });
 
+  } // End of checkSDK function
+
+  // Start checking for SDK
+  checkSDK();
 })();
