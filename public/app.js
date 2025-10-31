@@ -9,8 +9,8 @@ window.addEventListener('DOMContentLoaded', function() {
   console.log('🚗 Mercedes Configurator App Initialized');
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
-  // Get current page name from URL
-  const pageName = window.location.pathname;
+  // Get current page name from URL (decode to handle spaces in filenames)
+  const pageName = decodeURIComponent(window.location.pathname);
   console.log('📄 Current page:', pageName);
   console.log('🌐 Full URL:', window.location.href);
 
@@ -213,13 +213,18 @@ window.addEventListener('DOMContentLoaded', function() {
   });
 
   if (isConfiguratorPage) {
-    console.log('Initializing configurator page logic');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    console.log('🎯 Initializing configurator page logic');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     // Find the primary footer button (Continue Configuration)
     const primaryButton = document.querySelector('[data-test-id="configurator-footer-primary-button"]');
 
     // Find the secondary button (Save Configuration)
     const secondaryButton = document.querySelector('.configurator-footer .btn-secondary');
+
+    console.log('Primary button found:', !!primaryButton);
+    console.log('Secondary button found:', !!secondaryButton);
 
     if (primaryButton) {
       // Get the car name from data attribute
@@ -273,8 +278,9 @@ window.addEventListener('DOMContentLoaded', function() {
           window.location.href = '/mercedes-configurator-main-page.html';
         }, 1500); // 1.5 second delay to show the popup
       });
+      console.log('✓ Continue Configuration button listener attached');
     } else {
-      console.warn('Primary button not found on configurator page');
+      console.error('❌ Primary button not found on configurator page');
     }
 
     if (secondaryButton) {
@@ -355,9 +361,12 @@ window.addEventListener('DOMContentLoaded', function() {
           window.location.href = redirectUrl;
         }, 1500); // 1.5 second delay to show the popup
       });
+      console.log('✓ Save Configuration button listener attached');
     } else {
-      console.warn('Secondary button (Save Configuration) not found on configurator page');
+      console.error('❌ Secondary button (Save Configuration) not found on configurator page');
     }
+  } else {
+    console.log('ℹ️  Not a configurator page, skipping button initialization');
   }
 
   /**
