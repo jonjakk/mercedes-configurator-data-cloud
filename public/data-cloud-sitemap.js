@@ -26,10 +26,33 @@ console.log('Loading Data Cloud Sitemap Configuration');
 
     console.log('✓ SalesforceInteractions SDK detected');
 
-  // Initialize the SDK
+  // Initialize the SDK with consent promise
   SalesforceInteractions.init({
     cookieDomain: window.location.hostname,
-    consents: [] // Consents will be managed dynamically via updateConsents
+    consents: new Promise(function(resolve) {
+      // Check if consent was already provided
+      const cookieConsent = localStorage.getItem('cookieConsent');
+
+      if (cookieConsent === 'accepted') {
+        console.log('Using stored cookie consent: accepted');
+        resolve([{
+          provider: 'Mercedes Configurator Demo',
+          purpose: SalesforceInteractions.ConsentPurpose.Tracking,
+          status: SalesforceInteractions.ConsentStatus.OptIn
+        }]);
+      } else if (cookieConsent === 'rejected') {
+        console.log('Using stored cookie consent: rejected');
+        resolve([{
+          provider: 'Mercedes Configurator Demo',
+          purpose: SalesforceInteractions.ConsentPurpose.Tracking,
+          status: SalesforceInteractions.ConsentStatus.OptOut
+        }]);
+      } else {
+        // No consent yet, wait for user action
+        console.log('No stored consent, waiting for user action');
+        resolve([]);
+      }
+    })
   }).then(function() {
     console.log('✓ Data Cloud SDK initialized successfully');
 
@@ -38,7 +61,8 @@ console.log('Loading Data Cloud Sitemap Configuration');
     console.log('✓ Debug logging enabled');
 
     // Send anonymous identity event when new anonymous ID is set
-    document.addEventListener(SalesforceInteractions.CustomEvents.OnSetAnonymousId, function() {
+    const { OnSetAnonymousId } = SalesforceInteractions.CustomEvents;
+    document.addEventListener(OnSetAnonymousId, function() {
       console.log('New anonymous ID detected, sending identity event');
       SalesforceInteractions.sendEvent({
         user: {
@@ -50,6 +74,7 @@ console.log('Loading Data Cloud Sitemap Configuration');
           }
         }
       });
+      console.log('✓ Anonymous identity event sent');
     });
 
     // ============================================
@@ -69,6 +94,8 @@ console.log('Loading Data Cloud Sitemap Configuration');
     // GLOBAL CONFIGURATION
     // ============================================
     const global = {
+      locale: 'en_US',
+
       onActionEvent: function(actionEvent) {
         // Modify every event before sending
         console.log('Event being sent:', actionEvent);
@@ -89,6 +116,20 @@ console.log('Loading Data Cloud Sitemap Configuration');
           });
 
           console.log('✓ Consent opt-in event sent to Data Cloud');
+        }),
+
+        // Cookie consent reject button
+        listener('click', '#cookie-reject', function() {
+          console.log('Cookie consent rejected - sending opt-out event');
+
+          // Update consent status in Data Cloud
+          SalesforceInteractions.updateConsents({
+            purpose: ConsentPurpose.Tracking,
+            provider: 'Mercedes Configurator Demo',
+            status: ConsentStatus.OptOut
+          });
+
+          console.log('✓ Consent opt-out event sent to Data Cloud');
         })
       ]
     };

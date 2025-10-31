@@ -47,9 +47,9 @@ window.addEventListener('DOMContentLoaded', function() {
       if (typeof SalesforceInteractions !== 'undefined' && SalesforceInteractions.updateConsents) {
         try {
           SalesforceInteractions.updateConsents({
-            purpose: 'Tracking',
+            purpose: SalesforceInteractions.ConsentPurpose.Tracking,
             provider: 'Mercedes Configurator Demo',
-            status: 'OptIn'
+            status: SalesforceInteractions.ConsentStatus.OptIn
           });
           console.log('✓ Consent sent to Data Cloud');
         } catch (error) {
@@ -75,9 +75,9 @@ window.addEventListener('DOMContentLoaded', function() {
       if (typeof SalesforceInteractions !== 'undefined' && SalesforceInteractions.updateConsents) {
         try {
           SalesforceInteractions.updateConsents({
-            purpose: 'Tracking',
+            purpose: SalesforceInteractions.ConsentPurpose.Tracking,
             provider: 'Mercedes Configurator Demo',
-            status: 'OptOut'
+            status: SalesforceInteractions.ConsentStatus.OptOut
           });
           console.log('✓ Opt-out consent sent to Data Cloud');
         } catch (error) {
