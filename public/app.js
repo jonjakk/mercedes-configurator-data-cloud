@@ -5,11 +5,14 @@
 
 // Wait for DOM to be fully loaded
 window.addEventListener('DOMContentLoaded', function() {
-  console.log('Mercedes Configurator App initialized');
+  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  console.log('🚗 Mercedes Configurator App Initialized');
+  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
   // Get current page name from URL
   const pageName = window.location.pathname;
-  console.log('Current page:', pageName);
+  console.log('📄 Current page:', pageName);
+  console.log('🌐 Full URL:', window.location.href);
 
   // ============================================
   // GLOBAL LOGIC - Runs on all pages
@@ -212,39 +215,148 @@ window.addEventListener('DOMContentLoaded', function() {
   if (isConfiguratorPage) {
     console.log('Initializing configurator page logic');
 
-    // Find the primary footer button
+    // Find the primary footer button (Continue Configuration)
     const primaryButton = document.querySelector('[data-test-id="configurator-footer-primary-button"]');
 
-    if (primaryButton) {
-      // Update button text
-      primaryButton.innerText = 'Finish Configuration';
-      console.log('Updated button text to "Finish Configuration"');
+    // Find the secondary button (Save Configuration)
+    const secondaryButton = document.querySelector('.configurator-footer .btn-secondary');
 
+    if (primaryButton) {
       // Get the car name from data attribute
       const carName = primaryButton.getAttribute('data-car-name');
       console.log('Car name:', carName);
 
-      // Add click listener for finish configuration
+      // Add click listener for Continue Configuration
       primaryButton.addEventListener('click', function(event) {
         event.preventDefault(); // Prevent default action
-        console.log('Finish Configuration clicked for:', carName);
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('🔄 Continue Configuration Button Clicked');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('🚗 Vehicle:', carName);
 
-        // Create and show success popup
-        showSuccessPopup(carName);
+        // Send Vehicle Interest event to Data Cloud
+        if (typeof SalesforceInteractions !== 'undefined') {
+          try {
+            const eventData = {
+              interaction: {
+                name: 'VehicleInterest',
+                eventType: 'VehicleInterest',
+                catalogObject: {
+                  type: 'Vehicle',
+                  id: carName.replace(/\s+/g, '-').toLowerCase(),
+                  attributes: {
+                    vehicleId: carName.replace(/\s+/g, '-').toLowerCase(),
+                    vehicleName: carName,
+                    vehicleCategory: 'Mercedes-Benz',
+                    interactionName: 'VehicleInterest'
+                  }
+                }
+              }
+            };
+            console.log('📤 Sending Vehicle Interest event:', eventData);
+            SalesforceInteractions.sendEvent(eventData);
+            console.log('✓ Vehicle Interest event sent to Data Cloud');
+          } catch (error) {
+            console.error('❌ Error sending Vehicle Interest event:', error);
+          }
+        } else {
+          console.warn('⚠️  Data Cloud SDK not available');
+        }
 
-        // Data Cloud finish event will be handled by the sitemap
-        // The sitemap listens to this button click
+        // Show success message
+        showSuccessPopup('Interest registered for ' + carName);
 
-        // Redirect to completion page after a short delay
+        // Redirect to main vehicle page after a short delay
         setTimeout(function() {
-          const vehicleName = carName || 'Mercedes-Benz Vehicle';
-          const redirectUrl = '/configuration-complete.html?vehicle=' + encodeURIComponent(vehicleName);
-          console.log('Redirecting to:', redirectUrl);
-          window.location.href = redirectUrl;
+          console.log('🔀 Redirecting to main vehicle page...');
+          console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+          window.location.href = '/mercedes-configurator-main-page.html';
         }, 1500); // 1.5 second delay to show the popup
       });
     } else {
       console.warn('Primary button not found on configurator page');
+    }
+
+    if (secondaryButton) {
+      // Get the car name from primary button data attribute
+      const carName = primaryButton ? primaryButton.getAttribute('data-car-name') : 'Mercedes-Benz Vehicle';
+      console.log('Save Configuration button found for:', carName);
+
+      // Add click listener for Save Configuration
+      secondaryButton.addEventListener('click', function(event) {
+        event.preventDefault(); // Prevent default action
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('💾 Save Configuration Button Clicked');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('🚗 Vehicle:', carName);
+
+        // Send Vehicle Purchase Intent event to Data Cloud
+        if (typeof SalesforceInteractions !== 'undefined') {
+          try {
+            // Determine vehicle price based on car name
+            let vehiclePrice = '0';
+            let vehicleType = 'Luxury Vehicle';
+
+            if (carName.includes('EQE 300')) {
+              vehiclePrice = '69990';
+              vehicleType = 'Electric Saloon';
+            } else if (carName.includes('G 580')) {
+              vehiclePrice = '142621';
+              vehicleType = 'Electric SUV';
+            } else if (carName.includes('AMG EQE 53')) {
+              vehiclePrice = '111502';
+              vehicleType = 'Electric Performance SUV';
+            } else if (carName.includes('Maybach GLS 600')) {
+              vehiclePrice = '175641';
+              vehicleType = 'Ultra Luxury SUV';
+            }
+
+            console.log('💰 Vehicle Price:', vehiclePrice, 'EUR');
+            console.log('🏷️  Vehicle Type:', vehicleType);
+
+            const eventData = {
+              interaction: {
+                name: 'VehiclePurchaseIntent',
+                eventType: 'VehiclePurchaseIntent',
+                catalogObject: {
+                  type: 'Vehicle',
+                  id: carName.replace(/\s+/g, '-').toLowerCase(),
+                  attributes: {
+                    vehicleId: carName.replace(/\s+/g, '-').toLowerCase(),
+                    vehicleName: carName,
+                    vehicleCategory: 'Mercedes-Benz',
+                    vehicleType: vehicleType,
+                    vehiclePrice: vehiclePrice,
+                    interactionName: 'VehiclePurchaseIntent'
+                  }
+                }
+              }
+            };
+
+            console.log('📤 Sending Vehicle Purchase Intent event:', eventData);
+            SalesforceInteractions.sendEvent(eventData);
+            console.log('✓ Vehicle Purchase Intent event sent to Data Cloud');
+          } catch (error) {
+            console.error('❌ Error sending Vehicle Purchase Intent event:', error);
+          }
+        } else {
+          console.warn('⚠️  Data Cloud SDK not available');
+        }
+
+        // Show success message
+        showSuccessPopup('Configuration saved for ' + carName);
+
+        // Redirect to thank you page after a short delay
+        setTimeout(function() {
+          const vehicleName = carName || 'Mercedes-Benz Vehicle';
+          const redirectUrl = '/thank-you.html?vehicle=' + encodeURIComponent(vehicleName);
+          console.log('🔀 Redirecting to:', redirectUrl);
+          console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+          window.location.href = redirectUrl;
+        }, 1500); // 1.5 second delay to show the popup
+      });
+    } else {
+      console.warn('Secondary button (Save Configuration) not found on configurator page');
     }
   }
 
@@ -294,5 +406,7 @@ window.addEventListener('DOMContentLoaded', function() {
   // Check SDK status
   setTimeout(checkDataCloudSDK, 1000);
 
-  console.log('App initialization complete');
+  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  console.log('✅ App initialization complete');
+  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
 });

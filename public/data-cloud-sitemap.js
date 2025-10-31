@@ -97,8 +97,36 @@ console.log('Loading Data Cloud Sitemap Configuration');
       locale: 'en_US',
 
       onActionEvent: function(actionEvent) {
-        // Modify every event before sending
-        console.log('Event being sent:', actionEvent);
+        // Log detailed event information
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('📤 Sending Event to Data Cloud');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+        if (actionEvent.interaction) {
+          console.log('🎯 Interaction:', actionEvent.interaction.name);
+          if (actionEvent.interaction.catalogObject) {
+            console.log('📦 Catalog Object:', {
+              type: actionEvent.interaction.catalogObject.type,
+              id: actionEvent.interaction.catalogObject.id,
+              attributes: actionEvent.interaction.catalogObject.attributes
+            });
+          }
+        }
+
+        if (actionEvent.source) {
+          console.log('📍 Source:', {
+            url: actionEvent.source.url,
+            pageType: actionEvent.source.pageType
+          });
+        }
+
+        if (actionEvent.user) {
+          console.log('👤 User:', actionEvent.user);
+        }
+
+        console.log('📋 Full Event:', actionEvent);
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+
         return actionEvent;
       },
 
@@ -161,7 +189,7 @@ console.log('Loading Data Cloud Sitemap Configuration');
 
       // Track page view
       interaction: {
-        name: 'View Vehicle Listing',
+        name: 'ViewVehicleListing',
         catalogObject: {
           type: 'Category',
           id: 'all-vehicles',
@@ -243,7 +271,7 @@ console.log('Loading Data Cloud Sitemap Configuration');
           // Send custom finish configuration event
           sendEvent({
             interaction: {
-              name: 'Finish Configuration',
+              name: 'FinishConfiguration',
               catalogObject: {
                 type: 'Vehicle',
                 id: 'eqe-300',
@@ -294,7 +322,7 @@ console.log('Loading Data Cloud Sitemap Configuration');
 
           sendEvent({
             interaction: {
-              name: 'Finish Configuration',
+              name: 'FinishConfiguration',
               catalogObject: {
                 type: 'Vehicle',
                 id: 'g-580-eq',
@@ -345,7 +373,7 @@ console.log('Loading Data Cloud Sitemap Configuration');
 
           sendEvent({
             interaction: {
-              name: 'Finish Configuration',
+              name: 'FinishConfiguration',
               catalogObject: {
                 type: 'Vehicle',
                 id: 'amg-eqe-53',
@@ -396,7 +424,7 @@ console.log('Loading Data Cloud Sitemap Configuration');
 
           sendEvent({
             interaction: {
-              name: 'Finish Configuration',
+              name: 'FinishConfiguration',
               catalogObject: {
                 type: 'Vehicle',
                 id: 'maybach-gls-600',
@@ -425,13 +453,37 @@ console.log('Loading Data Cloud Sitemap Configuration');
 
       // Track page view as conversion/completion
       interaction: {
-        name: 'Configuration Journey Complete',
+        name: 'ConfigurationJourneyComplete',
         catalogObject: {
           type: 'Conversion',
           id: 'configuration-complete',
           attributes: {
             name: 'Demo Configuration Journey Finished',
             type: 'Journey Completion',
+            timestamp: new Date().toISOString()
+          }
+        }
+      }
+    };
+
+    /**
+     * Thank You Page (after Save Configuration)
+     */
+    const thankYouPage = {
+      name: 'thank_you',
+      isMatch: function() {
+        return window.location.pathname.includes('thank-you.html');
+      },
+
+      // Track page view as purchase completion
+      interaction: {
+        name: 'ThankYouPageView',
+        catalogObject: {
+          type: 'Conversion',
+          id: 'thank-you-purchase-intent',
+          attributes: {
+            name: 'Thank You - Purchase Intent Recorded',
+            type: 'Purchase Intent Completion',
             timestamp: new Date().toISOString()
           }
         }
@@ -459,7 +511,8 @@ console.log('Loading Data Cloud Sitemap Configuration');
         g580Page,
         amgEqe53Page,
         maybachGls600Page,
-        completionPage
+        completionPage,
+        thankYouPage
       ]
     };
 
@@ -467,8 +520,12 @@ console.log('Loading Data Cloud Sitemap Configuration');
     const sitemapInitialized = SalesforceInteractions.initSitemap(sitemapConfig);
 
     if (sitemapInitialized) {
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       console.log('✓ Data Cloud Sitemap initialized successfully');
       console.log('✓ All event tracking is now active');
+      console.log('📊 Configured Page Types:', sitemapConfig.pageTypes.map(p => p.name).join(', '));
+      console.log('🔍 Debug logging level: DEBUG');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
     } else {
       console.error('✗ Failed to initialize Data Cloud Sitemap');
     }

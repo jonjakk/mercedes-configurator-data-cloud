@@ -393,6 +393,184 @@
       ]
     },
     {
+      "developerName": "VehicleInterest",
+      "masterLabel": "Vehicle Interest Event",
+      "category": "Engagement",
+      "externalDataTranFields": [
+        {
+          "masterLabel": "eventId",
+          "dataType": "Text",
+          "developerName": "eventId",
+          "isDataRequired": true,
+          "primaryIndexOrder": 1
+        },
+        {
+          "masterLabel": "category",
+          "dataType": "Text",
+          "developerName": "category",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "dateTime",
+          "dataType": "DateTime",
+          "developerName": "dateTime",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "deviceId",
+          "dataType": "Text",
+          "developerName": "deviceId",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "eventType",
+          "dataType": "Text",
+          "developerName": "eventType",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "sessionId",
+          "dataType": "Text",
+          "developerName": "sessionId",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "interactionName",
+          "dataType": "Text",
+          "developerName": "interactionName",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "vehicleId",
+          "dataType": "Text",
+          "developerName": "vehicleId",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "vehicleName",
+          "dataType": "Text",
+          "developerName": "vehicleName",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "vehicleCategory",
+          "dataType": "Text",
+          "developerName": "vehicleCategory",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehicleType",
+          "dataType": "Text",
+          "developerName": "vehicleType",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceUrl",
+          "dataType": "Text",
+          "developerName": "sourceUrl",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourcePageType",
+          "dataType": "Text",
+          "developerName": "sourcePageType",
+          "isDataRequired": false
+        }
+      ]
+    },
+    {
+      "developerName": "VehiclePurchaseIntent",
+      "masterLabel": "Vehicle Purchase Intent Event",
+      "category": "Engagement",
+      "externalDataTranFields": [
+        {
+          "masterLabel": "eventId",
+          "dataType": "Text",
+          "developerName": "eventId",
+          "isDataRequired": true,
+          "primaryIndexOrder": 1
+        },
+        {
+          "masterLabel": "category",
+          "dataType": "Text",
+          "developerName": "category",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "dateTime",
+          "dataType": "DateTime",
+          "developerName": "dateTime",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "deviceId",
+          "dataType": "Text",
+          "developerName": "deviceId",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "eventType",
+          "dataType": "Text",
+          "developerName": "eventType",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "sessionId",
+          "dataType": "Text",
+          "developerName": "sessionId",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "interactionName",
+          "dataType": "Text",
+          "developerName": "interactionName",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "vehicleId",
+          "dataType": "Text",
+          "developerName": "vehicleId",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "vehicleName",
+          "dataType": "Text",
+          "developerName": "vehicleName",
+          "isDataRequired": true
+        },
+        {
+          "masterLabel": "vehicleCategory",
+          "dataType": "Text",
+          "developerName": "vehicleCategory",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehicleType",
+          "dataType": "Text",
+          "developerName": "vehicleType",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehiclePrice",
+          "dataType": "Text",
+          "developerName": "vehiclePrice",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceUrl",
+          "dataType": "Text",
+          "developerName": "sourceUrl",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourcePageType",
+          "dataType": "Text",
+          "developerName": "sourcePageType",
+          "isDataRequired": false
+        }
+      ]
+    },
+    {
       "developerName": "identity",
       "masterLabel": "Identity",
       "category": "Profile",
