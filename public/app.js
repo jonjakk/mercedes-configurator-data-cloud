@@ -346,10 +346,10 @@ window.addEventListener('DOMContentLoaded', function() {
         // Show success message
         showSuccessPopup('Configuration saved for ' + carName);
 
-        // Redirect to thank you page after a short delay
+        // Redirect to final thank you page after a short delay
         setTimeout(function() {
           const vehicleName = carName || 'Mercedes-Benz Vehicle';
-          const redirectUrl = '/thank-you.html?vehicle=' + encodeURIComponent(vehicleName);
+          const redirectUrl = '/final-thank-you.html?vehicle=' + encodeURIComponent(vehicleName);
           console.log('🔀 Redirecting to:', redirectUrl);
           console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
           window.location.href = redirectUrl;
