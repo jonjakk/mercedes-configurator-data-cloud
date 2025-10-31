@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercedes-Benz Configurator | Premium Car Experience</title>
+  <meta name="description" content="Configure your dream Mercedes-Benz vehicle with our premium configurator">
+
+  <!-- Data Cloud SDK -->
+  <script src="https://cdn.c360a.salesforce.com/beacon/c360a/937981c8-937d-4b14-ae14-d3c0efcf0173/scripts/c360a.min.js"></script>
+  <script src="/data-cloud-sitemap.js"></script>
+  <script defer src="/app.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <a href="/" class="logo">MERCEDES-BENZ</a>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/mercedes-configurator-main-page.html">Vehicles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Intake Form Page -->
+  <main class="intake-page">
+    <div class="intake-form-container">
+      <h1 class="intake-form-title">Welcome to Excellence</h1>
+      <p class="intake-form-description">
+        Begin your journey to configure the perfect Mercedes-Benz vehicle.
+        Please provide your contact information to access our premium configurator experience.
+      </p>
+
+      <form id="phone-intake-form" class="intake-form">
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+1 (555) 123-4567"
+            required
+            pattern="[\+]?[0-9\s\-\(\)]+"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Access Configurator
+        </button>
+      </form>
+
+      <p class="label mt-3" style="text-align: center; opacity: 0.7;">
+        Your information is secure and will be used to enhance your experience with Mercedes-Benz.
+      </p>
+    </div>
+  </main>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="cookie-banner" data-test-id="cookie-banner">
+    <div class="cookie-banner-content">
+      <strong>We value your privacy.</strong>
+      This website uses cookies to enhance your experience, analyze site traffic,
+      and personalize content. By clicking "Accept", you consent to our use of cookies.
+    </div>
+    <div class="cookie-banner-actions">
+      <button id="cookie-reject" class="btn btn-secondary">Decline</button>
+      <button id="cookie-accept" class="btn btn-primary" data-test-id="cookie-accept-button">Accept</button>
+    </div>
+  </div>
+
+</body>
+</html>

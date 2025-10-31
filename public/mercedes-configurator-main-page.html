@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercedes-Benz Vehicle Selection | Premium Configurator</title>
+  <meta name="description" content="Explore and configure premium Mercedes-Benz vehicles">
+
+  <!-- Data Cloud SDK -->
+  <script src="https://cdn.c360a.salesforce.com/beacon/c360a/937981c8-937d-4b14-ae14-d3c0efcf0173/scripts/c360a.min.js"></script>
+  <script src="/data-cloud-sitemap.js"></script>
+  <script defer src="/app.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <a href="/" class="logo">MERCEDES-BENZ</a>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/mercedes-configurator-main-page.html">Vehicles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container section-spacing">
+
+    <!-- Page Title -->
+    <div class="text-center generous-spacing">
+      <h1>Configure Your Vehicle Now</h1>
+      <p class="body-text" style="max-width: 800px; margin: 0 auto; font-size: 18px;">
+        Experience the pinnacle of automotive excellence. Select your Mercedes-Benz model
+        and create a vehicle that perfectly reflects your vision of luxury and performance.
+      </p>
+    </div>
+
+    <!-- Filter Section (Optional - can add later) -->
+    <div class="filter-section" style="max-width: 1200px; margin: 0 auto var(--spacing-2xl);">
+      <div class="text-center">
+        <button class="btn-tab active">All Models</button>
+        <button class="btn-tab">Electric</button>
+        <button class="btn-tab">SUV</button>
+        <button class="btn-tab">Luxury</button>
+      </div>
+    </div>
+
+    <!-- Vehicle Grid -->
+    <div class="card-grid">
+
+      <!-- Vehicle 1: EQE 300 -->
+      <div class="product-card" data-test-id="model-line-item">
+        <img
+          src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&q=80"
+          alt="Mercedes-Benz EQE 300"
+          class="product-card-image"
+        >
+        <div class="product-card-content">
+          <h3 class="product-card-title car-name-class-selector">EQE 300</h3>
+          <div class="product-card-info">
+            <span class="pill">Electric</span>
+            <span class="pill">Saloon</span>
+          </div>
+          <p class="body-text" style="font-size: 14px; color: #666;">
+            Pure electric luxury with exceptional range and cutting-edge technology.
+          </p>
+          <div class="product-card-price-container">
+            <p class="product-card-label">from</p>
+            <p class="price">€69,990</p>
+          </div>
+          <a href="#" class="btn btn-primary mt-3" style="width: 100%;">Configure</a>
+        </div>
+      </div>
+
+      <!-- Vehicle 2: G 580 mit EQ Technologie -->
+      <div class="product-card" data-test-id="model-line-item">
+        <img
+          src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&q=80"
+          alt="Mercedes-Benz G 580 mit EQ Technologie"
+          class="product-card-image"
+        >
+        <div class="product-card-content">
+          <h3 class="product-card-title car-name-class-selector">G 580 mit EQ Technologie</h3>
+          <div class="product-card-info">
+            <span class="pill">Electric</span>
+            <span class="pill">SUV</span>
+            <span class="pill">Off-Road</span>
+          </div>
+          <p class="body-text" style="font-size: 14px; color: #666;">
+            The iconic G-Class reimagined with revolutionary electric drive.
+          </p>
+          <div class="product-card-price-container">
+            <p class="product-card-label">from</p>
+            <p class="price">€142,621</p>
+          </div>
+          <a href="#" class="btn btn-primary mt-3" style="width: 100%;">Configure</a>
+        </div>
+      </div>
+
+      <!-- Vehicle 3: AMG EQE 53 4MATIC+ SUV -->
+      <div class="product-card" data-test-id="model-line-item">
+        <img
+          src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80"
+          alt="Mercedes-AMG EQE 53 4MATIC+ SUV"
+          class="product-card-image"
+        >
+        <div class="product-card-content">
+          <h3 class="product-card-title car-name-class-selector">AMG EQE 53 4MATIC+ SUV</h3>
+          <div class="product-card-info">
+            <span class="pill">Electric</span>
+            <span class="pill">AMG Performance</span>
+            <span class="pill">SUV</span>
+          </div>
+          <p class="body-text" style="font-size: 14px; color: #666;">
+            Electrifying performance meets SUV versatility in AMG's signature style.
+          </p>
+          <div class="product-card-price-container">
+            <p class="product-card-label">from</p>
+            <p class="price">€111,502</p>
+          </div>
+          <a href="#" class="btn btn-primary mt-3" style="width: 100%;">Configure</a>
+        </div>
+      </div>
+
+      <!-- Vehicle 4: Maybach GLS 600 -->
+      <div class="product-card" data-test-id="model-line-item">
+        <img
+          src="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=800&q=80"
+          alt="Mercedes-Maybach GLS 600"
+          class="product-card-image"
+        >
+        <div class="product-card-content">
+          <h3 class="product-card-title car-name-class-selector">Maybach GLS 600</h3>
+          <div class="product-card-info">
+            <span class="pill">Maybach</span>
+            <span class="pill">Ultra Luxury</span>
+            <span class="pill">SUV</span>
+          </div>
+          <p class="body-text" style="font-size: 14px; color: #666;">
+            The ultimate expression of luxury, refinement, and exclusivity.
+          </p>
+          <div class="product-card-price-container">
+            <p class="product-card-label">from</p>
+            <p class="price">€175,641</p>
+          </div>
+          <a href="#" class="btn btn-primary mt-3" style="width: 100%;">Configure</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Additional Information Section -->
+    <div class="generous-spacing text-center" style="max-width: 900px; margin: var(--spacing-4xl) auto;">
+      <h2>The Future of Luxury Mobility</h2>
+      <p class="body-text" style="font-size: 16px; line-height: 1.8;">
+        Each Mercedes-Benz vehicle represents decades of engineering excellence and automotive innovation.
+        Our configurator allows you to personalize every detail, creating a vehicle that is uniquely yours.
+        From sustainable electric powertrains to handcrafted Maybach interiors, discover the perfect
+        balance of performance, luxury, and technology.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="cookie-banner" data-test-id="cookie-banner">
+    <div class="cookie-banner-content">
+      <strong>We value your privacy.</strong>
+      This website uses cookies to enhance your experience, analyze site traffic,
+      and personalize content. By clicking "Accept", you consent to our use of cookies.
+    </div>
+    <div class="cookie-banner-actions">
+      <button id="cookie-reject" class="btn btn-secondary">Decline</button>
+      <button id="cookie-accept" class="btn btn-primary" data-test-id="cookie-accept-button">Accept</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,756 @@
+/* ===================================
+   MERCEDES-TYPE PREMIUM DESIGN SYSTEM
+   Brand & UI Guidelines Implementation
+   =================================== */
+
+/* Import Premium Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===================================
+   1. CSS VARIABLES - COLOR PALETTE
+   =================================== */
+
+:root {
+  /* Primary Colors */
+  --color-primary-black: #000000;
+  --color-secondary-white: #FFFFFF;
+  --color-accent-blue: #0078D6;
+
+  /* Neutral Colors */
+  --color-neutral-light-gray: #F5F5F7;
+  --color-neutral-dark-gray: #333333;
+  --color-neutral-medium-gray: #CCCCCC;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', Arial, sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ===================================
+   2. RESET & BASE STYLES
+   =================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-neutral-dark-gray);
+  background-color: var(--color-secondary-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===================================
+   3. TYPOGRAPHY SYSTEM
+   =================================== */
+
+/* Serif - Brand Typography */
+.font-serif,
+h1, h2, h3,
+.page-title,
+.section-title,
+.car-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-primary-black);
+  line-height: 1.2;
+}
+
+/* H1 - Page Title */
+h1, .h1 {
+  font-size: 48px;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* H2 - Section Head */
+h2, .h2 {
+  font-size: 32px;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* H3 - Card Title */
+h3, .h3 {
+  font-size: 24px;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Body Text */
+p, .body-text {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Price Typography */
+.price {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary-black);
+}
+
+/* Label Typography */
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-neutral-dark-gray);
+}
+
+/* Small Text / Pills */
+.small-text {
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+/* ===================================
+   4. LAYOUT SYSTEM
+   =================================== */
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+}
+
+/* Two-Column Layout */
+.two-column-layout {
+  display: flex;
+  gap: var(--spacing-2xl);
+  min-height: 100vh;
+}
+
+/* Left Sidebar (25-30%) */
+.sidebar-left {
+  width: 30%;
+  min-width: 280px;
+  padding: var(--spacing-xl);
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+/* Main Content Area (70-75%) */
+.content-main {
+  flex: 1;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+}
+
+/* Generous Spacing */
+.section-spacing {
+  padding: var(--spacing-4xl) 0;
+}
+
+.generous-spacing {
+  margin: var(--spacing-3xl) 0;
+}
+
+/* ===================================
+   5. HEADER & NAVIGATION
+   =================================== */
+
+/* Main Header */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-primary-black);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-secondary-white);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.main-nav {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+.main-nav a {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-secondary-white);
+  text-decoration: none;
+  transition: opacity var(--transition-base);
+}
+
+.main-nav a:hover {
+  opacity: 0.8;
+}
+
+/* ===================================
+   6. BUTTONS
+   =================================== */
+
+/* Base Button Styles */
+button, .btn {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Primary Button (CTA) */
+.btn-primary {
+  background-color: var(--color-accent-blue);
+  color: var(--color-secondary-white);
+}
+
+.btn-primary:hover {
+  background-color: #0066BB;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 120, 214, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary-black);
+  border: 1px solid var(--color-primary-black);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-black);
+  color: var(--color-secondary-white);
+}
+
+/* Tab Buttons */
+.btn-tab {
+  background-color: transparent;
+  color: var(--color-primary-black);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.btn-tab.active {
+  background-color: var(--color-primary-black);
+  color: var(--color-secondary-white);
+}
+
+.btn-tab:hover:not(.active) {
+  background-color: var(--color-neutral-light-gray);
+}
+
+/* ===================================
+   7. PILLS & TAGS
+   =================================== */
+
+/* Info Pills (e.g., "Electric") */
+.pill {
+  display: inline-block;
+  background-color: var(--color-neutral-light-gray);
+  color: var(--color-neutral-dark-gray);
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  margin-right: var(--spacing-sm);
+}
+
+/* Filter Tags */
+.tag {
+  display: inline-block;
+  background-color: var(--color-secondary-white);
+  color: var(--color-primary-black);
+  border: 1px solid var(--color-primary-black);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  margin: var(--spacing-xs);
+}
+
+.tag:hover {
+  background-color: var(--color-primary-black);
+  color: var(--color-secondary-white);
+}
+
+.tag.active {
+  background-color: var(--color-primary-black);
+  color: var(--color-secondary-white);
+}
+
+/* ===================================
+   8. FORM ELEMENTS
+   =================================== */
+
+/* Input Fields */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea {
+  width: 100%;
+  background-color: var(--color-secondary-white);
+  border: 1px solid var(--color-neutral-medium-gray);
+  border-radius: 4px;
+  padding: 12px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-neutral-dark-gray);
+  transition: border-color var(--transition-base);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 120, 214, 0.1);
+}
+
+/* Form Labels */
+label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-dark-gray);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ===================================
+   9. PRODUCT CARDS
+   =================================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-2xl);
+  margin-top: var(--spacing-xl);
+}
+
+.product-card {
+  background-color: var(--color-secondary-white);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+}
+
+.product-card-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background-color: var(--color-neutral-light-gray);
+}
+
+.product-card-content {
+  padding: var(--spacing-lg);
+}
+
+.product-card-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--color-primary-black);
+  margin-bottom: var(--spacing-sm);
+}
+
+.product-card-info {
+  margin-bottom: var(--spacing-md);
+}
+
+.product-card-price-container {
+  margin-top: var(--spacing-lg);
+}
+
+.product-card-label {
+  font-size: 14px;
+  color: var(--color-neutral-dark-gray);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ===================================
+   10. CONFIGURATOR SIDEBAR
+   =================================== */
+
+.configurator-sidebar {
+  background-color: var(--color-secondary-white);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.configurator-nav-item {
+  display: block;
+  padding: var(--spacing-md);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-primary-black);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all var(--transition-base);
+}
+
+.configurator-nav-item:hover {
+  background-color: var(--color-neutral-light-gray);
+}
+
+.configurator-nav-item.active {
+  background-color: var(--color-primary-black);
+  color: var(--color-secondary-white);
+}
+
+/* ===================================
+   11. COOKIE BANNER
+   =================================== */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--color-secondary-white);
+  border-top: 1px solid var(--color-neutral-medium-gray);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cookie-banner-content {
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-neutral-dark-gray);
+}
+
+.cookie-banner-actions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.cookie-banner-actions button {
+  white-space: nowrap;
+}
+
+/* ===================================
+   12. SUCCESS POPUP
+   =================================== */
+
+.success-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--color-secondary-white);
+  border: 2px solid var(--color-accent-blue);
+  border-radius: 8px;
+  padding: var(--spacing-2xl);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+  min-width: 400px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: var(--color-primary-black);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.success-popup.fade-out {
+  animation: fadeOut 0.3s ease;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+/* ===================================
+   13. CONFIGURATOR MAIN CONTENT
+   =================================== */
+
+.configurator-main-content {
+  background-color: var(--color-neutral-light-gray);
+  border-radius: 8px;
+  padding: var(--spacing-3xl);
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.configurator-preview {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.configurator-preview-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.configurator-details {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.configurator-car-name {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  color: var(--color-primary-black);
+  margin-bottom: var(--spacing-md);
+}
+
+.configurator-description {
+  font-size: 16px;
+  color: var(--color-neutral-dark-gray);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.configurator-footer {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+/* ===================================
+   14. INTAKE FORM PAGE
+   =================================== */
+
+.intake-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-neutral-light-gray) 0%, var(--color-secondary-white) 100%);
+}
+
+.intake-form-container {
+  background-color: var(--color-secondary-white);
+  border-radius: 12px;
+  padding: var(--spacing-3xl) var(--spacing-2xl);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.intake-form-title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  color: var(--color-primary-black);
+  margin-bottom: var(--spacing-lg);
+}
+
+.intake-form-description {
+  font-size: 16px;
+  color: var(--color-neutral-dark-gray);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.6;
+}
+
+.intake-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-group {
+  text-align: left;
+}
+
+/* ===================================
+   15. FILTER SECTION
+   =================================== */
+
+.filter-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.filter-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary-black);
+  margin-bottom: var(--spacing-md);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+/* ===================================
+   16. ICONS
+   =================================== */
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  fill: none;
+}
+
+/* ===================================
+   17. UTILITIES
+   =================================== */
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.mt-1 { margin-top: var(--spacing-sm); }
+.mt-2 { margin-top: var(--spacing-md); }
+.mt-3 { margin-top: var(--spacing-lg); }
+.mt-4 { margin-top: var(--spacing-xl); }
+
+.mb-1 { margin-bottom: var(--spacing-sm); }
+.mb-2 { margin-bottom: var(--spacing-md); }
+.mb-3 { margin-bottom: var(--spacing-lg); }
+.mb-4 { margin-bottom: var(--spacing-xl); }
+
+.hidden {
+  display: none !important;
+}
+
+/* ===================================
+   18. RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 1024px) {
+  .two-column-layout {
+    flex-direction: column;
+  }
+
+  .sidebar-left {
+    width: 100%;
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+
+  h1, .h1 {
+    font-size: 36px;
+  }
+
+  h2, .h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cookie-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .success-popup {
+    min-width: 90%;
+    padding: var(--spacing-lg);
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1, .h1 {
+    font-size: 32px;
+  }
+}

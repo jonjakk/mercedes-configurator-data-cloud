@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configure Mercedes-Benz EQE 300 | Premium Electric Saloon</title>
+  <meta name="description" content="Configure your Mercedes-Benz EQE 300 electric luxury saloon">
+
+  <!-- Data Cloud SDK -->
+  <script src="https://cdn.c360a.salesforce.com/beacon/c360a/937981c8-937d-4b14-ae14-d3c0efcf0173/scripts/c360a.min.js"></script>
+  <script src="/data-cloud-sitemap.js"></script>
+  <script defer src="/app.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <a href="/" class="logo">MERCEDES-BENZ</a>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/mercedes-configurator-main-page.html">Vehicles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Two-Column Configurator Layout -->
+  <div class="two-column-layout">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar-left">
+      <nav class="configurator-sidebar">
+        <a href="#exterior" class="configurator-nav-item active">Exterior Design</a>
+        <a href="#interior" class="configurator-nav-item">Interior Options</a>
+        <a href="#wheels" class="configurator-nav-item">Wheels & Tires</a>
+        <a href="#technology" class="configurator-nav-item">Technology</a>
+        <a href="#packages" class="configurator-nav-item">Equipment Packages</a>
+        <a href="#summary" class="configurator-nav-item">Summary</a>
+      </nav>
+
+      <div style="margin-top: var(--spacing-2xl); padding-top: var(--spacing-2xl); border-top: 1px solid var(--color-neutral-medium-gray);">
+        <p class="label">Estimated Price</p>
+        <p class="price" style="font-size: 28px; margin-top: var(--spacing-sm);">€69,990</p>
+        <p class="small-text" style="color: #999; margin-top: var(--spacing-xs);">
+          Base configuration
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-main">
+
+      <div class="configurator-main-content">
+
+        <!-- Vehicle Preview -->
+        <div class="configurator-preview">
+          <img
+            src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=1200&q=90"
+            alt="Mercedes-Benz EQE 300 - Premium Electric Saloon"
+            class="configurator-preview-image"
+          >
+        </div>
+
+        <!-- Vehicle Details -->
+        <div class="configurator-details">
+          <div style="display: inline-flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+            <span class="pill">Electric</span>
+            <span class="pill">Saloon</span>
+            <span class="pill">Premium</span>
+          </div>
+
+          <h1 class="configurator-car-name">EQE 300</h1>
+
+          <p class="configurator-description">
+            The Mercedes-Benz EQE 300 combines electric efficiency with luxurious comfort.
+            With a range of up to 639 km (WLTP) and a powerful 215 kW (292 hp) electric motor,
+            the EQE 300 redefines sustainable luxury. Experience cutting-edge MBUX Hyperscreen
+            technology and supreme comfort in a stunning electric saloon.
+          </p>
+
+          <!-- Key Specifications -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); margin: var(--spacing-2xl) 0; max-width: 700px; margin-left: auto; margin-right: auto;">
+            <div style="text-align: center; padding: var(--spacing-md); background: var(--color-secondary-white); border-radius: 8px;">
+              <p class="label">Power</p>
+              <p class="price" style="font-size: 20px; margin-top: var(--spacing-xs);">292 hp</p>
+            </div>
+            <div style="text-align: center; padding: var(--spacing-md); background: var(--color-secondary-white); border-radius: 8px;">
+              <p class="label">Range (WLTP)</p>
+              <p class="price" style="font-size: 20px; margin-top: var(--spacing-xs);">639 km</p>
+            </div>
+            <div style="text-align: center; padding: var(--spacing-md); background: var(--color-secondary-white); border-radius: 8px;">
+              <p class="label">0-100 km/h</p>
+              <p class="price" style="font-size: 20px; margin-top: var(--spacing-xs);">6.4 s</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="configurator-footer">
+          <button class="btn btn-secondary">Save Configuration</button>
+          <button
+            class="btn btn-primary"
+            data-test-id="configurator-footer-primary-button"
+            data-car-name="EQE 300"
+          >
+            Continue Configuration
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="cookie-banner" data-test-id="cookie-banner">
+    <div class="cookie-banner-content">
+      <strong>We value your privacy.</strong>
+      This website uses cookies to enhance your experience, analyze site traffic,
+      and personalize content. By clicking "Accept", you consent to our use of cookies.
+    </div>
+    <div class="cookie-banner-actions">
+      <button id="cookie-reject" class="btn btn-secondary">Decline</button>
+      <button id="cookie-accept" class="btn btn-primary" data-test-id="cookie-accept-button">Accept</button>
+    </div>
+  </div>
+
+</body>
+</html>
