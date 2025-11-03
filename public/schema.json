@@ -465,15 +465,39 @@
           "isDataRequired": false
         },
         {
-          "masterLabel": "sourceUrl",
+          "masterLabel": "pageView",
+          "dataType": "Number",
+          "developerName": "pageView",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceChannel",
           "dataType": "Text",
-          "developerName": "sourceUrl",
+          "developerName": "sourceChannel",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceLocale",
+          "dataType": "Text",
+          "developerName": "sourceLocale",
           "isDataRequired": false
         },
         {
           "masterLabel": "sourcePageType",
           "dataType": "Text",
           "developerName": "sourcePageType",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceUrl",
+          "dataType": "Text",
+          "developerName": "sourceUrl",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceUrlReferrer",
+          "dataType": "Text",
+          "developerName": "sourceUrlReferrer",
           "isDataRequired": false
         }
       ]
@@ -557,15 +581,39 @@
           "isDataRequired": false
         },
         {
-          "masterLabel": "sourceUrl",
+          "masterLabel": "pageView",
+          "dataType": "Number",
+          "developerName": "pageView",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceChannel",
           "dataType": "Text",
-          "developerName": "sourceUrl",
+          "developerName": "sourceChannel",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceLocale",
+          "dataType": "Text",
+          "developerName": "sourceLocale",
           "isDataRequired": false
         },
         {
           "masterLabel": "sourcePageType",
           "dataType": "Text",
           "developerName": "sourcePageType",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceUrl",
+          "dataType": "Text",
+          "developerName": "sourceUrl",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "sourceUrlReferrer",
+          "dataType": "Text",
+          "developerName": "sourceUrlReferrer",
           "isDataRequired": false
         }
       ]

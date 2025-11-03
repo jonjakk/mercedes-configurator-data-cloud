@@ -246,16 +246,10 @@ window.addEventListener('DOMContentLoaded', function() {
               interaction: {
                 name: 'VehicleInterest',
                 eventType: 'VehicleInterest',
-                catalogObject: {
-                  type: 'Vehicle',
-                  id: carName.replace(/\s+/g, '-').toLowerCase(),
-                  attributes: {
-                    vehicleId: carName.replace(/\s+/g, '-').toLowerCase(),
-                    vehicleName: carName,
-                    vehicleCategory: 'Mercedes-Benz',
-                    interactionName: 'VehicleInterest'
-                  }
-                }
+                vehicleId: carName.replace(/\s+/g, '-').toLowerCase(),
+                vehicleName: carName,
+                vehicleCategory: 'Mercedes-Benz',
+                vehicleType: 'Luxury Vehicle'
               }
             };
             console.log('📤 Sending Vehicle Interest event:', eventData);
@@ -324,18 +318,11 @@ window.addEventListener('DOMContentLoaded', function() {
               interaction: {
                 name: 'VehiclePurchaseIntent',
                 eventType: 'VehiclePurchaseIntent',
-                catalogObject: {
-                  type: 'Vehicle',
-                  id: carName.replace(/\s+/g, '-').toLowerCase(),
-                  attributes: {
-                    vehicleId: carName.replace(/\s+/g, '-').toLowerCase(),
-                    vehicleName: carName,
-                    vehicleCategory: 'Mercedes-Benz',
-                    vehicleType: vehicleType,
-                    vehiclePrice: vehiclePrice,
-                    interactionName: 'VehiclePurchaseIntent'
-                  }
-                }
+                vehicleId: carName.replace(/\s+/g, '-').toLowerCase(),
+                vehicleName: carName,
+                vehicleCategory: 'Mercedes-Benz',
+                vehicleType: vehicleType,
+                vehiclePrice: vehiclePrice
               }
             };
 
