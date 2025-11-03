@@ -118,6 +118,10 @@ window.addEventListener('DOMContentLoaded', function() {
 
         console.log('Identifying user with phone:', phoneNumber);
 
+        // Store phone number in localStorage for subsequent events
+        localStorage.setItem('userPhone', phoneNumber);
+        console.log('✓ Phone number stored in localStorage');
+
         // Send identification to Data Cloud
         // Wait for SalesforceInteractions to be available
         if (typeof SalesforceInteractions !== 'undefined') {

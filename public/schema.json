@@ -1,8 +1,8 @@
 {
   "records": [
     {
-      "developerName": "catalog",
-      "masterLabel": "Catalog Event",
+      "developerName": "MercedesConfiguratorBehavioralEvents",
+      "masterLabel": "Mercedes Configurator Behavioral Events",
       "category": "Engagement",
       "externalDataTranFields": [
         {
@@ -49,16 +49,52 @@
           "isDataRequired": true
         },
         {
-          "masterLabel": "id",
+          "masterLabel": "phoneNumber",
           "dataType": "Text",
-          "developerName": "id",
-          "isDataRequired": true
+          "developerName": "phoneNumber",
+          "isDataRequired": false
         },
         {
-          "masterLabel": "type",
+          "masterLabel": "vehicleId",
           "dataType": "Text",
-          "developerName": "type",
-          "isDataRequired": true
+          "developerName": "vehicleId",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehicleName",
+          "dataType": "Text",
+          "developerName": "vehicleName",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehicleCategory",
+          "dataType": "Text",
+          "developerName": "vehicleCategory",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehicleType",
+          "dataType": "Text",
+          "developerName": "vehicleType",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "vehiclePrice",
+          "dataType": "Text",
+          "developerName": "vehiclePrice",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "currency",
+          "dataType": "Text",
+          "developerName": "currency",
+          "isDataRequired": false
+        },
+        {
+          "masterLabel": "configurationComplete",
+          "dataType": "Boolean",
+          "developerName": "configurationComplete",
+          "isDataRequired": false
         },
         {
           "masterLabel": "pageView",
@@ -94,54 +130,6 @@
           "masterLabel": "sourceUrlReferrer",
           "dataType": "Text",
           "developerName": "sourceUrlReferrer",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeName",
-          "dataType": "Text",
-          "developerName": "attributeName",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeCategory",
-          "dataType": "Text",
-          "developerName": "attributeCategory",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeType",
-          "dataType": "Text",
-          "developerName": "attributeType",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributePrice",
-          "dataType": "Text",
-          "developerName": "attributePrice",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeCurrency",
-          "dataType": "Text",
-          "developerName": "attributeCurrency",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeDescription",
-          "dataType": "Text",
-          "developerName": "attributeDescription",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeConfigurationComplete",
-          "dataType": "Boolean",
-          "developerName": "attributeConfigurationComplete",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "attributeTimestamp",
-          "dataType": "Text",
-          "developerName": "attributeTimestamp",
           "isDataRequired": false
         }
       ]
@@ -352,232 +340,6 @@
           "masterLabel": "interactionName",
           "dataType": "Text",
           "developerName": "interactionName",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "pageView",
-          "dataType": "Number",
-          "developerName": "pageView",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceChannel",
-          "dataType": "Text",
-          "developerName": "sourceChannel",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceLocale",
-          "dataType": "Text",
-          "developerName": "sourceLocale",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourcePageType",
-          "dataType": "Text",
-          "developerName": "sourcePageType",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceUrl",
-          "dataType": "Text",
-          "developerName": "sourceUrl",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceUrlReferrer",
-          "dataType": "Text",
-          "developerName": "sourceUrlReferrer",
-          "isDataRequired": false
-        }
-      ]
-    },
-    {
-      "developerName": "VehicleInterest",
-      "masterLabel": "Vehicle Interest Event",
-      "category": "Engagement",
-      "externalDataTranFields": [
-        {
-          "masterLabel": "eventId",
-          "dataType": "Text",
-          "developerName": "eventId",
-          "isDataRequired": true,
-          "primaryIndexOrder": 1
-        },
-        {
-          "masterLabel": "category",
-          "dataType": "Text",
-          "developerName": "category",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "dateTime",
-          "dataType": "DateTime",
-          "developerName": "dateTime",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "deviceId",
-          "dataType": "Text",
-          "developerName": "deviceId",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "eventType",
-          "dataType": "Text",
-          "developerName": "eventType",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "sessionId",
-          "dataType": "Text",
-          "developerName": "sessionId",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "interactionName",
-          "dataType": "Text",
-          "developerName": "interactionName",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "vehicleId",
-          "dataType": "Text",
-          "developerName": "vehicleId",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "vehicleName",
-          "dataType": "Text",
-          "developerName": "vehicleName",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "vehicleCategory",
-          "dataType": "Text",
-          "developerName": "vehicleCategory",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "vehicleType",
-          "dataType": "Text",
-          "developerName": "vehicleType",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "pageView",
-          "dataType": "Number",
-          "developerName": "pageView",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceChannel",
-          "dataType": "Text",
-          "developerName": "sourceChannel",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceLocale",
-          "dataType": "Text",
-          "developerName": "sourceLocale",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourcePageType",
-          "dataType": "Text",
-          "developerName": "sourcePageType",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceUrl",
-          "dataType": "Text",
-          "developerName": "sourceUrl",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "sourceUrlReferrer",
-          "dataType": "Text",
-          "developerName": "sourceUrlReferrer",
-          "isDataRequired": false
-        }
-      ]
-    },
-    {
-      "developerName": "VehiclePurchaseIntent",
-      "masterLabel": "Vehicle Purchase Intent Event",
-      "category": "Engagement",
-      "externalDataTranFields": [
-        {
-          "masterLabel": "eventId",
-          "dataType": "Text",
-          "developerName": "eventId",
-          "isDataRequired": true,
-          "primaryIndexOrder": 1
-        },
-        {
-          "masterLabel": "category",
-          "dataType": "Text",
-          "developerName": "category",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "dateTime",
-          "dataType": "DateTime",
-          "developerName": "dateTime",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "deviceId",
-          "dataType": "Text",
-          "developerName": "deviceId",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "eventType",
-          "dataType": "Text",
-          "developerName": "eventType",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "sessionId",
-          "dataType": "Text",
-          "developerName": "sessionId",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "interactionName",
-          "dataType": "Text",
-          "developerName": "interactionName",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "vehicleId",
-          "dataType": "Text",
-          "developerName": "vehicleId",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "vehicleName",
-          "dataType": "Text",
-          "developerName": "vehicleName",
-          "isDataRequired": true
-        },
-        {
-          "masterLabel": "vehicleCategory",
-          "dataType": "Text",
-          "developerName": "vehicleCategory",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "vehicleType",
-          "dataType": "Text",
-          "developerName": "vehicleType",
-          "isDataRequired": false
-        },
-        {
-          "masterLabel": "vehiclePrice",
-          "dataType": "Text",
-          "developerName": "vehiclePrice",
           "isDataRequired": false
         },
         {
