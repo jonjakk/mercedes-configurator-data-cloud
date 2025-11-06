@@ -13,6 +13,130 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* Enhanced Configurator Styles */
+    .config-section {
+      margin-bottom: var(--spacing-3xl);
+      padding: var(--spacing-2xl);
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .config-section-title {
+      font-size: 28px;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--color-neutral-light-gray);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+
+    .option-card {
+      border: 2px solid var(--color-neutral-medium-gray);
+      border-radius: 8px;
+      padding: var(--spacing-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .option-card:hover {
+      border-color: var(--color-accent-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .option-card.selected {
+      border-color: var(--color-accent-blue);
+      border-width: 3px;
+      background: rgba(0, 120, 214, 0.05);
+    }
+
+    .option-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .option-desc {
+      font-size: 13px;
+      color: #666;
+      margin: var(--spacing-sm) 0;
+    }
+
+    .option-price {
+      color: var(--color-accent-blue);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .color-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--color-neutral-medium-gray);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .color-swatch:hover,
+    .color-swatch.selected {
+      border-color: var(--color-accent-blue);
+      border-width: 4px;
+      transform: scale(1.1);
+    }
+
+    .package-card {
+      border: 2px solid var(--color-neutral-medium-gray);
+      border-radius: 8px;
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .package-card:hover {
+      border-color: var(--color-accent-blue);
+    }
+
+    .package-card.selected {
+      border-color: var(--color-accent-blue);
+      background: rgba(0, 120, 214, 0.05);
+      border-width: 3px;
+    }
+
+    .package-checkbox {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .package-details {
+      flex: 1;
+    }
+
+    .package-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .package-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: var(--spacing-sm);
+    }
+  </style>
 </head>
 <body>
 
@@ -34,16 +158,17 @@
     <aside class="sidebar-left">
       <nav class="configurator-sidebar">
         <a href="#exterior" class="configurator-nav-item active">Exterior Design</a>
-        <a href="#interior" class="configurator-nav-item">Interior Options</a>
         <a href="#wheels" class="configurator-nav-item">Wheels & Tires</a>
+        <a href="#interior" class="configurator-nav-item">Interior Options</a>
         <a href="#technology" class="configurator-nav-item">Technology</a>
-        <a href="#off-road" class="configurator-nav-item">Off-Road Package</a>
+        <a href="#off-road" class="configurator-nav-item">Off-Road Equipment</a>
+        <a href="#packages" class="configurator-nav-item">Equipment Packages</a>
         <a href="#summary" class="configurator-nav-item">Summary</a>
       </nav>
 
       <div style="margin-top: var(--spacing-2xl); padding-top: var(--spacing-2xl); border-top: 1px solid var(--color-neutral-medium-gray);">
         <p class="label">Estimated Price</p>
-        <p class="price" style="font-size: 28px; margin-top: var(--spacing-sm);">€142,621</p>
+        <p class="price" id="total-price" style="font-size: 28px; margin-top: var(--spacing-sm);">€142,621</p>
         <p class="small-text" style="color: #999; margin-top: var(--spacing-xs);">
           Base configuration
         </p>
@@ -58,7 +183,7 @@
         <!-- Vehicle Preview -->
         <div class="configurator-preview">
           <img
-            src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=1200&q=90"
+            src="https://assets.oneweb.mercedes-benz.com/bbd/images/v1/7883/7/10/7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-1-0-0-0-0.jpg"
             alt="Mercedes-Benz G 580 mit EQ Technologie"
             class="configurator-preview-image"
           >
@@ -100,16 +225,303 @@
 
         </div>
 
+        <!-- EXTERIOR SECTION -->
+        <section id="exterior" class="config-section">
+          <h2 class="config-section-title">Exterior Design</h2>
+
+          <h3 style="font-size: 22px; margin-bottom: var(--spacing-lg);">Paint Finish</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="color-swatch selected" style="background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);"></div>
+              <div class="option-name">Obsidian Black metallic</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="0">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);"></div>
+              <div class="option-name">Polar White</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="1450">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #4a5a4a 0%, #2a3a2a 100%);"></div>
+              <div class="option-name">Olive Green magno</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+            <div class="option-card" data-price="1450">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #3d3d3d 0%, #5a5a5a 100%);"></div>
+              <div class="option-name">Graphite Grey magno</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+            <div class="option-card" data-price="2850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);"></div>
+              <div class="option-name">Obsidian Black Night Package magno</div>
+              <div class="option-price">+ €2,850</div>
+            </div>
+            <div class="option-card" data-price="1450">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #8b7355 0%, #6b5345 100%);"></div>
+              <div class="option-name">Mojave Silver metallic</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">G-Class Exterior Elements</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Standard exterior package</div>
+              <div class="option-desc">Chrome accents, standard grille</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="3200">
+              <div class="option-name">AMG Line exterior</div>
+              <div class="option-desc">AMG-specific radiator grille, AMG bodystyling</div>
+              <div class="option-price">+ €3,200</div>
+            </div>
+            <div class="option-card" data-price="4500">
+              <div class="option-name">Night Package</div>
+              <div class="option-desc">Black chrome details, dark tinted lights</div>
+              <div class="option-price">+ €4,500</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHEELS SECTION -->
+        <section id="wheels" class="config-section">
+          <h2 class="config-section-title">Wheels & Tires</h2>
+
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">18" steel wheels</div>
+              <div class="option-desc">Classic G-Class design, off-road optimized</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="1850">
+              <div class="option-name">20" AMG 5-twin-spoke wheels</div>
+              <div class="option-desc">Black, high-sheen finish</div>
+              <div class="option-price">+ €1,850</div>
+            </div>
+            <div class="option-card" data-price="2200">
+              <div class="option-name">22" AMG cross-spoke wheels</div>
+              <div class="option-desc">Titanium grey/black, high-sheen</div>
+              <div class="option-price">+ €2,200</div>
+            </div>
+            <div class="option-card" data-price="3100">
+              <div class="option-name">22" AMG forged wheels</div>
+              <div class="option-desc">Matte black, lightweight forged aluminum</div>
+              <div class="option-price">+ €3,100</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERIOR SECTION -->
+        <section id="interior" class="config-section">
+          <h2 class="config-section-title">Interior Options</h2>
+
+          <h3 style="font-size: 22px; margin-bottom: var(--spacing-lg);">Upholstery</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Nappa leather</div>
+              <div class="option-desc">Black</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="2100">
+              <div class="option-name">Nappa leather</div>
+              <div class="option-desc">Sienna Brown/Black</div>
+              <div class="option-price">+ €2,100</div>
+            </div>
+            <div class="option-card" data-price="2100">
+              <div class="option-name">Nappa leather</div>
+              <div class="option-desc">Saddle Brown/Black</div>
+              <div class="option-price">+ €2,100</div>
+            </div>
+            <div class="option-card" data-price="7850">
+              <div class="option-name">designo exclusive nappa leather</div>
+              <div class="option-desc">Platinum White/Black with diamond stitching</div>
+              <div class="option-price">+ €7,850</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Trim</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Black open-pore ash wood trim</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="950">
+              <div class="option-name">Carbon fibre trim</div>
+              <div class="option-price">+ €950</div>
+            </div>
+            <div class="option-card" data-price="1450">
+              <div class="option-name">AMG carbon fibre/aluminium trim</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Ambient Lighting</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Standard ambient lighting</div>
+              <div class="option-desc">12 color options</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="1200">
+              <div class="option-name">64-color ambient lighting</div>
+              <div class="option-desc">Dynamic modes, personalized scenes</div>
+              <div class="option-price">+ €1,200</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TECHNOLOGY SECTION -->
+        <section id="technology" class="config-section">
+          <h2 class="config-section-title">Technology & Infotainment</h2>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">MBUX with Navigation</div>
+              <div class="package-desc">12.3" digital instrument cluster, 12.3" media display, AR navigation</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Burmester® surround sound system</div>
+              <div class="package-desc">High-end sound with 15 speakers, 590 watts</div>
+              <div class="option-price">+ €1,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1450">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Head-up Display</div>
+              <div class="package-desc">Full-color display with navigation, speed, and assistance systems</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Wireless charging for mobile devices</div>
+              <div class="package-desc">Front and rear wireless charging pads</div>
+              <div class="option-price">+ €850</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- OFF-ROAD SECTION -->
+        <section id="off-road" class="config-section">
+          <h2 class="config-section-title">Off-Road Equipment</h2>
+
+          <div class="package-card" data-price="3950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Off-Road Engineering Package</div>
+              <div class="package-desc">G-TURN tank turn, G-STEERING rear-wheel steering, Transparent Hood, Low Range mode</div>
+              <div class="option-price">+ €3,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2150">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Underbody Protection Package</div>
+              <div class="package-desc">Enhanced skid plates for battery, motor, and chassis protection</div>
+              <div class="option-price">+ €2,150</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1650">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Expedition Roof Rack</div>
+              <div class="package-desc">Heavy-duty roof rack system with integrated LED lighting</div>
+              <div class="option-price">+ €1,650</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Off-Road Camera System</div>
+              <div class="package-desc">360° cameras with underbody view and terrain monitoring</div>
+              <div class="option-price">+ €950</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PACKAGES SECTION -->
+        <section id="packages" class="config-section">
+          <h2 class="config-section-title">Equipment Packages</h2>
+
+          <div class="package-card" data-price="5200">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Premium Package</div>
+              <div class="package-desc">Panoramic sliding sunroof, KEYLESS-GO, memory package for seats</div>
+              <div class="option-price">+ €5,200</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Driver Assistance Package Plus</div>
+              <div class="package-desc">Active Distance Assist DISTRONIC, Active Steering Assist, Active Blind Spot Assist, Active Lane Change Assist</div>
+              <div class="option-price">+ €2,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2450">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Parking Package with 360° camera</div>
+              <div class="package-desc">PARKTRONIC, surround view system, Active Parking Assist</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Air Balance Package</div>
+              <div class="package-desc">Air purification system, ionization, fragrance</div>
+              <div class="option-price">+ €1,850</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUMMARY SECTION -->
+        <section id="summary" class="config-section">
+          <h2 class="config-section-title">Configuration Summary</h2>
+
+          <div style="display: flex; justify-content: space-between; padding: var(--spacing-lg); background: var(--color-neutral-light-gray); border-radius: 8px; margin-bottom: var(--spacing-md);">
+            <span style="font-weight: 600;">Base Price G 580 mit EQ Technologie</span>
+            <span style="font-weight: 600;">€142,621</span>
+          </div>
+
+          <div id="summary-items" style="margin-bottom: var(--spacing-xl);">
+            <!-- Dynamic summary items will be added here -->
+          </div>
+
+          <div style="display: flex; justify-content: space-between; padding: var(--spacing-lg); background: var(--color-accent-blue); color: white; border-radius: 8px; font-size: 24px; font-weight: 700;">
+            <span>Total Price</span>
+            <span id="summary-total">€142,621</span>
+          </div>
+        </section>
+
         <!-- Action Buttons -->
         <div class="configurator-footer">
-          <button type="button" class="btn btn-secondary">Save Configuration</button>
+          <button type="button" class="btn btn-secondary">End Configuration</button>
           <button
             type="button"
             class="btn btn-primary"
             data-test-id="configurator-footer-primary-button"
             data-car-name="G 580 mit EQ Technologie"
           >
-            Continue Configuration
+            Continue Browsing
           </button>
         </div>
 
@@ -131,6 +543,96 @@
       <button id="cookie-accept" class="btn btn-primary" data-test-id="cookie-accept-button">Accept</button>
     </div>
   </div>
+
+  <!-- Price Calculator -->
+  <script>
+    let basePrice = 142621;
+    let selectedOptions = [];
+
+    function updatePrice() {
+      let total = basePrice;
+      selectedOptions.forEach(opt => {
+        total += opt.price;
+      });
+
+      document.getElementById('total-price').textContent = '€' + total.toLocaleString();
+      document.getElementById('summary-total').textContent = '€' + total.toLocaleString();
+
+      // Update summary
+      const summaryDiv = document.getElementById('summary-items');
+      summaryDiv.innerHTML = '';
+      selectedOptions.forEach(opt => {
+        if (opt.price > 0) {
+          const item = document.createElement('div');
+          item.style.cssText = 'display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-neutral-medium-gray);';
+          item.innerHTML = `<span>${opt.name}</span><span>+ €${opt.price.toLocaleString()}</span>`;
+          summaryDiv.appendChild(item);
+        }
+      });
+    }
+
+    // Option cards
+    document.querySelectorAll('.option-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const section = this.closest('.config-section');
+        const sectionCards = section.querySelectorAll('.option-card');
+
+        // Deselect all in section (for single-choice options)
+        sectionCards.forEach(c => c.classList.remove('selected'));
+
+        // Select this one
+        this.classList.add('selected');
+
+        // Update price
+        const price = parseInt(this.getAttribute('data-price') || '0');
+        const name = this.querySelector('.option-name').textContent;
+        const sectionTitle = section.querySelector('.config-section-title').textContent;
+
+        // Remove previous selection from this section
+        selectedOptions = selectedOptions.filter(opt => !opt.section || opt.section !== sectionTitle);
+
+        // Add new selection
+        if (price > 0 || name) {
+          selectedOptions.push({ section: sectionTitle, name, price });
+        }
+
+        updatePrice();
+      });
+    });
+
+    // Package cards (checkboxes)
+    document.querySelectorAll('.package-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        if (e.target.tagName !== 'INPUT') {
+          const checkbox = this.querySelector('.package-checkbox');
+          checkbox.checked = !checkbox.checked;
+        }
+
+        const checkbox = this.querySelector('.package-checkbox');
+        const price = parseInt(this.getAttribute('data-price') || '0');
+        const name = this.querySelector('.package-title').textContent;
+
+        if (checkbox.checked) {
+          this.classList.add('selected');
+          selectedOptions.push({ name, price, id: name });
+        } else {
+          this.classList.remove('selected');
+          selectedOptions = selectedOptions.filter(opt => opt.id !== name);
+        }
+
+        updatePrice();
+      });
+    });
+
+    // Initialize
+    updatePrice();
+
+    // Save vehicle name to sessionStorage when "End Configuration" is clicked
+    document.querySelector('.btn-secondary').addEventListener('click', function() {
+      sessionStorage.setItem('lastConfiguredVehicle', 'G 580 mit EQ Technologie');
+      console.log('Vehicle name saved to sessionStorage: G 580 mit EQ Technologie');
+    });
+  </script>
 
 </body>
 </html>

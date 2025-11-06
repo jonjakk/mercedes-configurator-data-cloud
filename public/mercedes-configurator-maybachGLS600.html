@@ -13,6 +13,142 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* Enhanced Configurator Styles */
+    .config-section {
+      margin-bottom: var(--spacing-3xl);
+      padding: var(--spacing-2xl);
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .config-section-title {
+      font-size: 28px;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--color-neutral-light-gray);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+
+    .option-card {
+      border: 2px solid var(--color-neutral-medium-gray);
+      border-radius: 8px;
+      padding: var(--spacing-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .option-card:hover {
+      border-color: var(--color-accent-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .option-card.selected {
+      border-color: var(--color-accent-blue);
+      border-width: 3px;
+      background: rgba(0, 120, 214, 0.05);
+    }
+
+    .option-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .option-desc {
+      font-size: 13px;
+      color: #666;
+      margin: var(--spacing-sm) 0;
+    }
+
+    .option-price {
+      color: var(--color-accent-blue);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .color-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--color-neutral-medium-gray);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .color-swatch:hover,
+    .color-swatch.selected {
+      border-color: var(--color-accent-blue);
+      border-width: 4px;
+      transform: scale(1.1);
+    }
+
+    .package-card {
+      border: 2px solid var(--color-neutral-medium-gray);
+      border-radius: 8px;
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .package-card:hover {
+      border-color: var(--color-accent-blue);
+    }
+
+    .package-card.selected {
+      border-color: var(--color-accent-blue);
+      background: rgba(0, 120, 214, 0.05);
+      border-width: 3px;
+    }
+
+    .package-checkbox {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .package-details {
+      flex: 1;
+    }
+
+    .package-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .package-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .maybach-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #DAA520, #B8860B);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-left: 8px;
+    }
+  </style>
 </head>
 <body>
 
@@ -34,16 +170,17 @@
     <aside class="sidebar-left">
       <nav class="configurator-sidebar">
         <a href="#exterior" class="configurator-nav-item active">Exterior Design</a>
-        <a href="#interior" class="configurator-nav-item">Maybach Interior</a>
         <a href="#wheels" class="configurator-nav-item">Exclusive Wheels</a>
-        <a href="#comfort" class="configurator-nav-item">Comfort Features</a>
+        <a href="#interior" class="configurator-nav-item">Maybach Interior</a>
+        <a href="#comfort" class="configurator-nav-item">Comfort & Luxury</a>
         <a href="#technology" class="configurator-nav-item">Technology</a>
+        <a href="#exclusive" class="configurator-nav-item">Maybach Exclusive</a>
         <a href="#summary" class="configurator-nav-item">Summary</a>
       </nav>
 
       <div style="margin-top: var(--spacing-2xl); padding-top: var(--spacing-2xl); border-top: 1px solid var(--color-neutral-medium-gray);">
         <p class="label">Estimated Price</p>
-        <p class="price" style="font-size: 28px; margin-top: var(--spacing-sm);">€175,641</p>
+        <p class="price" id="total-price" style="font-size: 28px; margin-top: var(--spacing-sm);">€175,641</p>
         <p class="small-text" style="color: #999; margin-top: var(--spacing-xs);">
           Base configuration
         </p>
@@ -58,7 +195,7 @@
         <!-- Vehicle Preview -->
         <div class="configurator-preview">
           <img
-            src="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=1200&q=90"
+            src="https://media.mercedes-benz.com/images/w_1920/f_auto/q_auto/9d4a3b5c-1f2e-4c8d-b7e5-3a4c5e6f8d9a/Mercedes-Maybach-GLS-X167-FL-1920x1280.jpg"
             alt="Mercedes-Maybach GLS 600"
             class="configurator-preview-image"
           >
@@ -73,7 +210,7 @@
             <span class="pill">4MATIC</span>
           </div>
 
-          <h1 class="configurator-car-name">Maybach GLS 600</h1>
+          <h1 class="configurator-car-name">Maybach GLS 600<span class="maybach-badge">MAYBACH</span></h1>
 
           <p class="configurator-description">
             The Mercedes-Maybach GLS 600 represents the pinnacle of luxury SUV excellence.
@@ -100,31 +237,327 @@
             </div>
           </div>
 
-          <!-- Maybach Exclusive Features -->
-          <div style="margin-top: var(--spacing-2xl); padding: var(--spacing-xl); background: var(--color-secondary-white); border-radius: 8px; max-width: 700px; margin-left: auto; margin-right: auto;">
-            <h3 style="font-size: 20px; margin-bottom: var(--spacing-md); text-align: center;">Maybach Exclusive Features</h3>
-            <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md);">
-              <li style="padding: var(--spacing-sm); font-size: 14px;">✓ Executive rear seats with massage</li>
-              <li style="padding: var(--spacing-sm); font-size: 14px;">✓ Burmester® High-End 4D Surround</li>
-              <li style="padding: var(--spacing-sm); font-size: 14px;">✓ Exclusive Maybach champagne flutes</li>
-              <li style="padding: var(--spacing-sm); font-size: 14px;">✓ Two-tone paint options</li>
-              <li style="padding: var(--spacing-sm); font-size: 14px;">✓ Handcrafted Nappa leather</li>
-              <li style="padding: var(--spacing-sm); font-size: 14px;">✓ E-ACTIVE BODY CONTROL</li>
-            </ul>
+        </div>
+
+        <!-- EXTERIOR SECTION -->
+        <section id="exterior" class="config-section">
+          <h2 class="config-section-title">Exterior Design</h2>
+
+          <h3 style="font-size: 22px; margin-bottom: var(--spacing-lg);">Maybach Paint Finish</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="color-swatch selected" style="background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);"></div>
+              <div class="option-name">Obsidian Black metallic</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="0">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);"></div>
+              <div class="option-name">designo Diamond White Bright</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="3850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #8b7355 0%, #6b5345 100%);"></div>
+              <div class="option-name">Maybach Kalahari Gold metallic</div>
+              <div class="option-price">+ €3,850</div>
+            </div>
+            <div class="option-card" data-price="3850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #2c5f8d 0%, #1a3a54 100%);"></div>
+              <div class="option-name">Maybach Nautical Blue metallic</div>
+              <div class="option-price">+ €3,850</div>
+            </div>
+            <div class="option-card" data-price="12850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #fff 0%, #f5f5f5 50%, #8b7355 50%, #6b5345 100%);"></div>
+              <div class="option-name">Maybach two-tone: White/Gold</div>
+              <div class="option-desc">Exclusive hand-painted two-tone</div>
+              <div class="option-price">+ €12,850</div>
+            </div>
+            <div class="option-card" data-price="12850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #c0c0c0 50%, #a8a8a8 100%);"></div>
+              <div class="option-name">Maybach two-tone: Black/Silver</div>
+              <div class="option-desc">Exclusive hand-painted two-tone</div>
+              <div class="option-price">+ €12,850</div>
+            </div>
           </div>
 
-        </div>
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Maybach Exterior Elements</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Maybach exclusive exterior</div>
+              <div class="option-desc">Maybach grille, chrome accents, illuminated running boards</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="8950">
+              <div class="option-name">Maybach Night Edition</div>
+              <div class="option-desc">Black chrome accents, dark badges, exclusive black exterior details</div>
+              <div class="option-price">+ €8,950</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHEELS SECTION -->
+        <section id="wheels" class="config-section">
+          <h2 class="config-section-title">Exclusive Wheels</h2>
+
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">22" Maybach forged wheels</div>
+              <div class="option-desc">Multi-spoke design, high-sheen</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="4950">
+              <div class="option-name">23" Maybach forged wheels</div>
+              <div class="option-desc">Exclusive multi-spoke, titanium grey/high-sheen</div>
+              <div class="option-price">+ €4,950</div>
+            </div>
+            <div class="option-card" data-price="8950">
+              <div class="option-name">24" Maybach forged wheels</div>
+              <div class="option-desc">Ultra-exclusive design, polished aluminum</div>
+              <div class="option-price">+ €8,950</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERIOR SECTION -->
+        <section id="interior" class="config-section">
+          <h2 class="config-section-title">Maybach Interior</h2>
+
+          <h3 style="font-size: 22px; margin-bottom: var(--spacing-lg);">Maybach Executive Seats</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Maybach Exclusive Nappa leather</div>
+              <div class="option-desc">Black with diamond quilting</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="5850">
+              <div class="option-name">Maybach Exclusive Nappa leather</div>
+              <div class="option-desc">Macchiato Beige/Deep White with diamond quilting</div>
+              <div class="option-price">+ €5,850</div>
+            </div>
+            <div class="option-card" data-price="5850">
+              <div class="option-name">Maybach Exclusive Nappa leather</div>
+              <div class="option-desc">Magma Grey/Titanium Grey Silver with diamond quilting</div>
+              <div class="option-price">+ €5,850</div>
+            </div>
+            <div class="option-card" data-price="19850">
+              <div class="option-name">Maybach designo Exclusive leather</div>
+              <div class="option-desc">Bespoke hand-stitched leather with personalized embossing</div>
+              <div class="option-price">+ €19,850</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Trim</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">Open-pore wood trim</div>
+              <div class="option-desc">Brown open-pore walnut wood</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="4850">
+              <div class="option-name">Piano black trim</div>
+              <div class="option-desc">High-gloss black with chrome inlays</div>
+              <div class="option-price">+ €4,850</div>
+            </div>
+            <div class="option-card" data-price="8950">
+              <div class="option-name">Maybach exclusive wood trim</div>
+              <div class="option-desc">Magnolia wood with mother-of-pearl inlays</div>
+              <div class="option-price">+ €8,950</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Ambient Lighting</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">64-color ambient lighting</div>
+              <div class="option-desc">Personalized lighting scenes</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="2450">
+              <div class="option-name">Maybach ambient lighting plus</div>
+              <div class="option-desc">Extended illumination including door panels and dashboard</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMFORT SECTION -->
+        <section id="comfort" class="config-section">
+          <h2 class="config-section-title">Comfort & Luxury Features</h2>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">Maybach Executive Rear Seats</div>
+              <div class="package-desc">Individual seats with calf rest, multi-contour massage, heated/ventilated, memory function</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">E-ACTIVE BODY CONTROL</div>
+              <div class="package-desc">Active suspension system with curve tilting function, MAGIC CARPET RIDE</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="3850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Maybach Refrigerator</div>
+              <div class="package-desc">Rear center console refrigerator with two Maybach silver champagne flutes</div>
+              <div class="option-price">+ €3,850</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Maybach Rear Tablet System</div>
+              <div class="package-desc">Two removable 11.6" tablets with wireless charging</div>
+              <div class="option-price">+ €2,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Air Balance Package Plus</div>
+              <div class="package-desc">Air purification, ionization, exclusive Maybach fragrance</div>
+              <div class="option-price">+ €1,850</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2450">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Maybach First Class Rear Suite</div>
+              <div class="package-desc">Fully reclining rear seats with leg rest extension and footrest</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TECHNOLOGY SECTION -->
+        <section id="technology" class="config-section">
+          <h2 class="config-section-title">Technology & Entertainment</h2>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">MBUX with Maybach menu</div>
+              <div class="package-desc">Dual 12.3" displays with Maybach-specific interface and animation</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">Burmester® High-End 4D Surround Sound</div>
+              <div class="package-desc">27 speakers with resonating bass shakers, 1750 watts</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2650">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Head-up Display</div>
+              <div class="package-desc">Full-color display with navigation and DISTRONIC information</div>
+              <div class="option-price">+ €2,650</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Rear Seat Entertainment Package</div>
+              <div class="package-desc">Dual 11.6" screens, HDMI, USB-C, wireless headphones</div>
+              <div class="option-price">+ €1,950</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXCLUSIVE SECTION -->
+        <section id="exclusive" class="config-section">
+          <h2 class="config-section-title">Maybach Exclusive Packages</h2>
+
+          <div class="package-card" data-price="15850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Maybach designo Manufaktur</div>
+              <div class="package-desc">Bespoke personalization program: custom paint, leather colors, embroidery, exclusive trims</div>
+              <div class="option-price">+ €15,850</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="4950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Maybach Chauffeur Package</div>
+              <div class="package-desc">Rear seat controls, partition wall, electrochromatic panoramic roof, privacy curtains</div>
+              <div class="option-price">+ €4,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="3950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Driver Assistance Package Plus</div>
+              <div class="package-desc">Active Distance Assist DISTRONIC, Active Steering Assist, Active Lane Change Assist, PRE-SAFE® PLUS</div>
+              <div class="option-price">+ €3,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Parking Package with 360° camera</div>
+              <div class="package-desc">Surround view, Active Parking Assist, PARKTRONIC, transparent hood</div>
+              <div class="option-price">+ €2,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="6850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Maybach Night Series</div>
+              <div class="package-desc">Exclusive night design package with black chrome, special badging, illuminated sill panels</div>
+              <div class="option-price">+ €6,850</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUMMARY SECTION -->
+        <section id="summary" class="config-section">
+          <h2 class="config-section-title">Configuration Summary</h2>
+
+          <div style="display: flex; justify-content: space-between; padding: var(--spacing-lg); background: var(--color-neutral-light-gray); border-radius: 8px; margin-bottom: var(--spacing-md);">
+            <span style="font-weight: 600;">Base Price Maybach GLS 600</span>
+            <span style="font-weight: 600;">€175,641</span>
+          </div>
+
+          <div id="summary-items" style="margin-bottom: var(--spacing-xl);">
+            <!-- Dynamic summary items will be added here -->
+          </div>
+
+          <div style="display: flex; justify-content: space-between; padding: var(--spacing-lg); background: linear-gradient(135deg, #DAA520, #B8860B); color: white; border-radius: 8px; font-size: 24px; font-weight: 700;">
+            <span>Total Price</span>
+            <span id="summary-total">€175,641</span>
+          </div>
+        </section>
 
         <!-- Action Buttons -->
         <div class="configurator-footer">
-          <button type="button" class="btn btn-secondary">Save Configuration</button>
+          <button type="button" class="btn btn-secondary">End Configuration</button>
           <button
             type="button"
             class="btn btn-primary"
             data-test-id="configurator-footer-primary-button"
             data-car-name="Maybach GLS 600"
           >
-            Continue Configuration
+            Continue Browsing
           </button>
         </div>
 
@@ -146,6 +579,96 @@
       <button id="cookie-accept" class="btn btn-primary" data-test-id="cookie-accept-button">Accept</button>
     </div>
   </div>
+
+  <!-- Price Calculator -->
+  <script>
+    let basePrice = 175641;
+    let selectedOptions = [];
+
+    function updatePrice() {
+      let total = basePrice;
+      selectedOptions.forEach(opt => {
+        total += opt.price;
+      });
+
+      document.getElementById('total-price').textContent = '€' + total.toLocaleString();
+      document.getElementById('summary-total').textContent = '€' + total.toLocaleString();
+
+      // Update summary
+      const summaryDiv = document.getElementById('summary-items');
+      summaryDiv.innerHTML = '';
+      selectedOptions.forEach(opt => {
+        if (opt.price > 0) {
+          const item = document.createElement('div');
+          item.style.cssText = 'display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-neutral-medium-gray);';
+          item.innerHTML = `<span>${opt.name}</span><span>+ €${opt.price.toLocaleString()}</span>`;
+          summaryDiv.appendChild(item);
+        }
+      });
+    }
+
+    // Option cards
+    document.querySelectorAll('.option-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const section = this.closest('.config-section');
+        const sectionCards = section.querySelectorAll('.option-card');
+
+        // Deselect all in section (for single-choice options)
+        sectionCards.forEach(c => c.classList.remove('selected'));
+
+        // Select this one
+        this.classList.add('selected');
+
+        // Update price
+        const price = parseInt(this.getAttribute('data-price') || '0');
+        const name = this.querySelector('.option-name').textContent;
+        const sectionTitle = section.querySelector('.config-section-title').textContent;
+
+        // Remove previous selection from this section
+        selectedOptions = selectedOptions.filter(opt => !opt.section || opt.section !== sectionTitle);
+
+        // Add new selection
+        if (price > 0 || name) {
+          selectedOptions.push({ section: sectionTitle, name, price });
+        }
+
+        updatePrice();
+      });
+    });
+
+    // Package cards (checkboxes)
+    document.querySelectorAll('.package-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        if (e.target.tagName !== 'INPUT') {
+          const checkbox = this.querySelector('.package-checkbox');
+          checkbox.checked = !checkbox.checked;
+        }
+
+        const checkbox = this.querySelector('.package-checkbox');
+        const price = parseInt(this.getAttribute('data-price') || '0');
+        const name = this.querySelector('.package-title').textContent;
+
+        if (checkbox.checked) {
+          this.classList.add('selected');
+          selectedOptions.push({ name, price, id: name });
+        } else {
+          this.classList.remove('selected');
+          selectedOptions = selectedOptions.filter(opt => opt.id !== name);
+        }
+
+        updatePrice();
+      });
+    });
+
+    // Initialize
+    updatePrice();
+
+    // Save vehicle name to sessionStorage when "End Configuration" is clicked
+    document.querySelector('.btn-secondary').addEventListener('click', function() {
+      sessionStorage.setItem('lastConfiguredVehicle', 'Maybach GLS 600');
+      console.log('Vehicle name saved to sessionStorage: Maybach GLS 600');
+    });
+  </script>
 
 </body>
 </html>

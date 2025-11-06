@@ -13,6 +13,130 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* Enhanced Configurator Styles */
+    .config-section {
+      margin-bottom: var(--spacing-3xl);
+      padding: var(--spacing-2xl);
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .config-section-title {
+      font-size: 28px;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--color-neutral-light-gray);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+
+    .option-card {
+      border: 2px solid var(--color-neutral-medium-gray);
+      border-radius: 8px;
+      padding: var(--spacing-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .option-card:hover {
+      border-color: var(--color-accent-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .option-card.selected {
+      border-color: var(--color-accent-blue);
+      border-width: 3px;
+      background: rgba(0, 120, 214, 0.05);
+    }
+
+    .option-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .option-desc {
+      font-size: 13px;
+      color: #666;
+      margin: var(--spacing-sm) 0;
+    }
+
+    .option-price {
+      color: var(--color-accent-blue);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .color-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--color-neutral-medium-gray);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .color-swatch:hover,
+    .color-swatch.selected {
+      border-color: var(--color-accent-blue);
+      border-width: 4px;
+      transform: scale(1.1);
+    }
+
+    .package-card {
+      border: 2px solid var(--color-neutral-medium-gray);
+      border-radius: 8px;
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .package-card:hover {
+      border-color: var(--color-accent-blue);
+    }
+
+    .package-card.selected {
+      border-color: var(--color-accent-blue);
+      background: rgba(0, 120, 214, 0.05);
+      border-width: 3px;
+    }
+
+    .package-checkbox {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .package-details {
+      flex: 1;
+    }
+
+    .package-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .package-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: var(--spacing-sm);
+    }
+  </style>
 </head>
 <body>
 
@@ -34,16 +158,17 @@
     <aside class="sidebar-left">
       <nav class="configurator-sidebar">
         <a href="#exterior" class="configurator-nav-item active">Exterior Design</a>
-        <a href="#interior" class="configurator-nav-item">Interior Options</a>
         <a href="#wheels" class="configurator-nav-item">AMG Wheels</a>
+        <a href="#interior" class="configurator-nav-item">Interior Options</a>
         <a href="#performance" class="configurator-nav-item">Performance</a>
         <a href="#technology" class="configurator-nav-item">Technology</a>
+        <a href="#packages" class="configurator-nav-item">AMG Packages</a>
         <a href="#summary" class="configurator-nav-item">Summary</a>
       </nav>
 
       <div style="margin-top: var(--spacing-2xl); padding-top: var(--spacing-2xl); border-top: 1px solid var(--color-neutral-medium-gray);">
         <p class="label">Estimated Price</p>
-        <p class="price" style="font-size: 28px; margin-top: var(--spacing-sm);">€111,502</p>
+        <p class="price" id="total-price" style="font-size: 28px; margin-top: var(--spacing-sm);">€111,502</p>
         <p class="small-text" style="color: #999; margin-top: var(--spacing-xs);">
           Base configuration
         </p>
@@ -58,7 +183,7 @@
         <!-- Vehicle Preview -->
         <div class="configurator-preview">
           <img
-            src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1200&q=90"
+            src="https://media.mercedes-benz.com/images/w_1920/f_auto/q_auto/9c6b8a97-5e3d-4a94-b3e9-09d1b6c5e8da/01-Mercedes-AMG-EQE-SUV-V295-N-BF-FE-40000-3-2-23-03-2022-1920x1280.jpg"
             alt="Mercedes-AMG EQE 53 4MATIC+ SUV"
             class="configurator-preview-image"
           >
@@ -101,16 +226,312 @@
 
         </div>
 
+        <!-- EXTERIOR SECTION -->
+        <section id="exterior" class="config-section">
+          <h2 class="config-section-title">Exterior Design</h2>
+
+          <h3 style="font-size: 22px; margin-bottom: var(--spacing-lg);">AMG Paint Finish</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="color-swatch selected" style="background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);"></div>
+              <div class="option-name">Obsidian Black metallic</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="0">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);"></div>
+              <div class="option-name">Polar White</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="1450">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);"></div>
+              <div class="option-name">High-tech Silver</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+            <div class="option-card" data-price="1950">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #8b1a1a 0%, #4a0e0e 100%);"></div>
+              <div class="option-name">AMG Patagonia Red metallic</div>
+              <div class="option-price">+ €1,950</div>
+            </div>
+            <div class="option-card" data-price="2850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #3d3d3d 0%, #1a1a1a 100%);"></div>
+              <div class="option-name">AMG Night Black magno</div>
+              <div class="option-price">+ €2,850</div>
+            </div>
+            <div class="option-card" data-price="2850">
+              <div class="color-swatch" style="background: linear-gradient(135deg, #2c5f8d 0%, #1a3a54 100%);"></div>
+              <div class="option-name">AMG Alpine Grey magno</div>
+              <div class="option-price">+ €2,850</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">AMG Exterior Elements</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">AMG Line exterior</div>
+              <div class="option-desc">AMG-specific radiator grille, front splitter, side skirts</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="3950">
+              <div class="option-name">AMG Night Package</div>
+              <div class="option-desc">Black chrome, darkened lights, black AMG badges</div>
+              <div class="option-price">+ €3,950</div>
+            </div>
+            <div class="option-card" data-price="5200">
+              <div class="option-name">AMG Carbon Package</div>
+              <div class="option-desc">Carbon fibre front splitter, mirror caps, rear diffuser</div>
+              <div class="option-price">+ €5,200</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHEELS SECTION -->
+        <section id="wheels" class="config-section">
+          <h2 class="config-section-title">AMG Wheels & Tires</h2>
+
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">21" AMG 5-spoke wheels</div>
+              <div class="option-desc">Matte black, standard AMG design</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="2450">
+              <div class="option-name">22" AMG multi-spoke wheels</div>
+              <div class="option-desc">Black, high-sheen, performance tires</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+            <div class="option-card" data-price="3850">
+              <div class="option-name">22" AMG forged wheels</div>
+              <div class="option-desc">Cross-spoke design, titanium grey/black</div>
+              <div class="option-price">+ €3,850</div>
+            </div>
+            <div class="option-card" data-price="5200">
+              <div class="option-name">23" AMG forged wheels</div>
+              <div class="option-desc">Y-spoke design, matte black, lightweight</div>
+              <div class="option-price">+ €5,200</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERIOR SECTION -->
+        <section id="interior" class="config-section">
+          <h2 class="config-section-title">Interior Options</h2>
+
+          <h3 style="font-size: 22px; margin-bottom: var(--spacing-lg);">AMG Performance Seats</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">AMG Performance seats</div>
+              <div class="option-desc">Artico/MICROCUT, Black</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="2450">
+              <div class="option-name">AMG Performance seats in Nappa leather</div>
+              <div class="option-desc">Black with red contrast stitching</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+            <div class="option-card" data-price="2850">
+              <div class="option-name">AMG Performance seats in Nappa leather</div>
+              <div class="option-desc">Black/Red with diamond pattern</div>
+              <div class="option-price">+ €2,850</div>
+            </div>
+            <div class="option-card" data-price="8950">
+              <div class="option-name">AMG designo exclusive seats</div>
+              <div class="option-desc">Hand-stitched Nappa leather, personalized</div>
+              <div class="option-price">+ €8,950</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Trim</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">AMG carbon fibre trim</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="1650">
+              <div class="option-name">AMG carbon fibre/aluminium trim</div>
+              <div class="option-price">+ €1,650</div>
+            </div>
+            <div class="option-card" data-price="2450">
+              <div class="option-name">AMG piano black trim</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 22px; margin: var(--spacing-2xl) 0 var(--spacing-lg);">Steering Wheel</h3>
+          <div class="option-grid">
+            <div class="option-card selected" data-price="0">
+              <div class="option-name">AMG Performance steering wheel</div>
+              <div class="option-desc">Nappa leather, touch controls</div>
+              <div class="option-price">Included</div>
+            </div>
+            <div class="option-card" data-price="850">
+              <div class="option-name">AMG Performance steering wheel in Alcantara®</div>
+              <div class="option-desc">Race-inspired grip, 12 o'clock marker</div>
+              <div class="option-price">+ €850</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PERFORMANCE SECTION -->
+        <section id="performance" class="config-section">
+          <h2 class="config-section-title">Performance & Dynamics</h2>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">AMG RIDE CONTROL+ air suspension</div>
+              <div class="package-desc">Adaptive damping with Comfort, Sport, Sport+ modes</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="6850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">AMG DYNAMIC PLUS Package</div>
+              <div class="package-desc">Increased power to 687 hp, RACE mode, AMG DYNAMIC SELECT, drift mode, top speed 240 km/h</div>
+              <div class="option-price">+ €6,850</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Rear-axle steering</div>
+              <div class="package-desc">Improved agility and maneuverability, up to 10° steering angle</div>
+              <div class="option-price">+ €2,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1850">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">AMG ceramic high-performance brakes</div>
+              <div class="package-desc">Reduced weight, improved fade resistance, gold calipers</div>
+              <div class="option-price">+ €1,850</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TECHNOLOGY SECTION -->
+        <section id="technology" class="config-section">
+          <h2 class="config-section-title">Technology & Infotainment</h2>
+
+          <div class="package-card selected" data-price="0">
+            <input type="checkbox" class="package-checkbox" checked>
+            <div class="package-details">
+              <div class="package-title">AMG-specific MBUX display</div>
+              <div class="package-desc">12.3" instrument cluster with AMG modes, performance data</div>
+              <div class="option-price">Included</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="8150">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">MBUX Hyperscreen</div>
+              <div class="package-desc">56" curved OLED display with AMG-specific graphics</div>
+              <div class="option-price">+ €8,150</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2450">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Burmester® High-End 3D Surround Sound</div>
+              <div class="package-desc">15 speakers, 710 watts, 3D sound</div>
+              <div class="option-price">+ €2,450</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1650">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">AMG Track Pace</div>
+              <div class="package-desc">Lap timing, performance analysis, data recording</div>
+              <div class="option-price">+ €1,650</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1450">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Head-up Display</div>
+              <div class="package-desc">AMG-specific performance data projection</div>
+              <div class="option-price">+ €1,450</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PACKAGES SECTION -->
+        <section id="packages" class="config-section">
+          <h2 class="config-section-title">AMG Equipment Packages</h2>
+
+          <div class="package-card" data-price="5950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">AMG Premium Package</div>
+              <div class="package-desc">Panoramic sliding sunroof, KEYLESS-GO, memory package, 64-color ambient lighting</div>
+              <div class="option-price">+ €5,950</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="3450">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Driver Assistance Package Plus</div>
+              <div class="package-desc">Active Distance Assist DISTRONIC, Active Steering Assist, Active Lane Change Assist</div>
+              <div class="option-price">+ €3,450</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="2650">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">Parking Package with 360° camera</div>
+              <div class="package-desc">PARKTRONIC, surround view, Active Parking Assist, transparent hood</div>
+              <div class="option-price">+ €2,650</div>
+            </div>
+          </div>
+
+          <div class="package-card" data-price="1950">
+            <input type="checkbox" class="package-checkbox">
+            <div class="package-details">
+              <div class="package-title">AMG Interior Package</div>
+              <div class="package-desc">Illuminated AMG door sills, AMG floor mats, AMG pedals</div>
+              <div class="option-price">+ €1,950</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUMMARY SECTION -->
+        <section id="summary" class="config-section">
+          <h2 class="config-section-title">Configuration Summary</h2>
+
+          <div style="display: flex; justify-content: space-between; padding: var(--spacing-lg); background: var(--color-neutral-light-gray); border-radius: 8px; margin-bottom: var(--spacing-md);">
+            <span style="font-weight: 600;">Base Price AMG EQE 53 4MATIC+ SUV</span>
+            <span style="font-weight: 600;">€111,502</span>
+          </div>
+
+          <div id="summary-items" style="margin-bottom: var(--spacing-xl);">
+            <!-- Dynamic summary items will be added here -->
+          </div>
+
+          <div style="display: flex; justify-content: space-between; padding: var(--spacing-lg); background: var(--color-accent-blue); color: white; border-radius: 8px; font-size: 24px; font-weight: 700;">
+            <span>Total Price</span>
+            <span id="summary-total">€111,502</span>
+          </div>
+        </section>
+
         <!-- Action Buttons -->
         <div class="configurator-footer">
-          <button type="button" class="btn btn-secondary">Save Configuration</button>
+          <button type="button" class="btn btn-secondary">End Configuration</button>
           <button
             type="button"
             class="btn btn-primary"
             data-test-id="configurator-footer-primary-button"
             data-car-name="AMG EQE 53 4MATIC+ SUV"
           >
-            Continue Configuration
+            Continue Browsing
           </button>
         </div>
 
@@ -132,6 +553,96 @@
       <button id="cookie-accept" class="btn btn-primary" data-test-id="cookie-accept-button">Accept</button>
     </div>
   </div>
+
+  <!-- Price Calculator -->
+  <script>
+    let basePrice = 111502;
+    let selectedOptions = [];
+
+    function updatePrice() {
+      let total = basePrice;
+      selectedOptions.forEach(opt => {
+        total += opt.price;
+      });
+
+      document.getElementById('total-price').textContent = '€' + total.toLocaleString();
+      document.getElementById('summary-total').textContent = '€' + total.toLocaleString();
+
+      // Update summary
+      const summaryDiv = document.getElementById('summary-items');
+      summaryDiv.innerHTML = '';
+      selectedOptions.forEach(opt => {
+        if (opt.price > 0) {
+          const item = document.createElement('div');
+          item.style.cssText = 'display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-neutral-medium-gray);';
+          item.innerHTML = `<span>${opt.name}</span><span>+ €${opt.price.toLocaleString()}</span>`;
+          summaryDiv.appendChild(item);
+        }
+      });
+    }
+
+    // Option cards
+    document.querySelectorAll('.option-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const section = this.closest('.config-section');
+        const sectionCards = section.querySelectorAll('.option-card');
+
+        // Deselect all in section (for single-choice options)
+        sectionCards.forEach(c => c.classList.remove('selected'));
+
+        // Select this one
+        this.classList.add('selected');
+
+        // Update price
+        const price = parseInt(this.getAttribute('data-price') || '0');
+        const name = this.querySelector('.option-name').textContent;
+        const sectionTitle = section.querySelector('.config-section-title').textContent;
+
+        // Remove previous selection from this section
+        selectedOptions = selectedOptions.filter(opt => !opt.section || opt.section !== sectionTitle);
+
+        // Add new selection
+        if (price > 0 || name) {
+          selectedOptions.push({ section: sectionTitle, name, price });
+        }
+
+        updatePrice();
+      });
+    });
+
+    // Package cards (checkboxes)
+    document.querySelectorAll('.package-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        if (e.target.tagName !== 'INPUT') {
+          const checkbox = this.querySelector('.package-checkbox');
+          checkbox.checked = !checkbox.checked;
+        }
+
+        const checkbox = this.querySelector('.package-checkbox');
+        const price = parseInt(this.getAttribute('data-price') || '0');
+        const name = this.querySelector('.package-title').textContent;
+
+        if (checkbox.checked) {
+          this.classList.add('selected');
+          selectedOptions.push({ name, price, id: name });
+        } else {
+          this.classList.remove('selected');
+          selectedOptions = selectedOptions.filter(opt => opt.id !== name);
+        }
+
+        updatePrice();
+      });
+    });
+
+    // Initialize
+    updatePrice();
+
+    // Save vehicle name to sessionStorage when "End Configuration" is clicked
+    document.querySelector('.btn-secondary').addEventListener('click', function() {
+      sessionStorage.setItem('lastConfiguredVehicle', 'AMG EQE 53 4MATIC+ SUV');
+      console.log('Vehicle name saved to sessionStorage: AMG EQE 53 4MATIC+ SUV');
+    });
+  </script>
 
 </body>
 </html>
