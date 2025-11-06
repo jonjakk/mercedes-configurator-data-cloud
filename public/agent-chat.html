@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-  <title>Mercedes-Benz Service Assistant | Agentforce</title>
-  <meta name="description" content="Connect with your Mercedes-Benz service assistant">
+  <title>Mercedes-Benz Agentforce | Service Assistant</title>
+  <meta name="description" content="Connect with your Mercedes-Benz service assistant powered by Agentforce">
 
   <!-- Data Cloud SDK -->
   <script src="https://cdn.c360a.salesforce.com/beacon/c360a/0149e2eb-6832-4940-b9fd-b4c07f56e709/scripts/c360a.min.js"></script>
@@ -14,94 +14,299 @@
   <link rel="stylesheet" href="/style.css">
 
   <style>
-    /* Chat-specific styles */
+    /* iPhone/PC Start Screen Aesthetic */
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background: #ffffff;
       margin: 0;
       padding: 0;
-      font-family: var(--font-sans);
-    }
-
-    .chat-container {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: #ffffff;
-    }
-
-    .chat-header {
-      background: var(--color-primary-black);
-      color: white;
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .chat-header h1 {
-      color: white;
-      margin: 0 0 0.5rem 0;
-      font-size: 2rem;
-    }
-
-    .chat-header p {
-      margin: 0;
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-
-    .chat-content {
-      flex: 1;
-      padding: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .chat-intro {
-      text-align: center;
-      margin-bottom: 3rem;
-      padding: 2rem;
-      background: #f7fafc;
-      border-radius: 12px;
-    }
-
-    .chat-intro h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      color: var(--color-primary-black);
-    }
-
-    .chat-intro p {
-      font-size: 1rem;
-      color: #666;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .vehicle-badge {
-      display: inline-block;
-      background: var(--color-accent-blue);
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-weight: 600;
-      margin-top: 1rem;
-      font-size: 1.1rem;
-    }
-
-    /* Chat embedded container */
-    .chat-embedded-container {
-      min-height: 500px;
-      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
       position: relative;
     }
 
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Overlay for depth */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Main Container */
+    .start-screen {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 2;
+    }
+
+    /* Time Display (iPhone-style) */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+
+    .time {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .status-icon {
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main App Icon Grid Background */
+    .app-grid-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 1.5rem;
+      padding: 6rem 2rem 2rem;
+      opacity: 0.15;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .app-icon-placeholder {
+      aspect-ratio: 1;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 22%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Center App Card (Agentforce) */
+    .agentforce-app {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(40px) saturate(180%);
+      border-radius: 32px;
+      padding: 2.5rem;
+      max-width: 900px;
+      width: 90%;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3),
+                  0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      animation: floatIn 0.6s ease-out;
+      z-index: 5;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .app-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .app-icon-main {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
+      border-radius: 22%;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 40px rgba(1, 118, 211, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-icon-main::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0%, 100% { transform: translateX(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    .app-icon-main svg {
+      width: 55px;
+      height: 55px;
+      fill: white;
+    }
+
+    .app-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #032d60;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.5px;
+    }
+
+    .app-subtitle {
+      font-size: 1rem;
+      color: #666;
+      margin: 0 0 0.5rem 0;
+      font-weight: 500;
+    }
+
+    .vehicle-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
+      color: white;
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(1, 118, 211, 0.3);
+    }
+
+    /* Chat Container */
+    .chat-window {
+      margin-top: 2rem;
+      min-height: 400px;
+      max-height: 500px;
+      background: #f9fafb;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) inset;
+      overflow: hidden;
+    }
+
+    .chat-placeholder {
+      text-align: center;
+      color: #999;
+      padding: 3rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Bottom Navigation (iPhone-style) */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+
+    .nav-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-icon:hover {
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(1.1);
+    }
+
+    .nav-icon.active {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsive Design */
     @media (max-width: 768px) {
-      .chat-header h1 {
+      .agentforce-app {
+        padding: 1.5rem;
+        width: 95%;
+        border-radius: 24px;
+      }
+
+      .app-icon-main {
+        width: 80px;
+        height: 80px;
+      }
+
+      .app-icon-main svg {
+        width: 45px;
+        height: 45px;
+      }
+
+      .app-title {
         font-size: 1.5rem;
       }
 
-      .chat-content {
-        padding: 1rem;
+      .chat-window {
+        min-height: 300px;
+        max-height: 400px;
+      }
+
+      .app-grid-background {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 5rem 1rem 1rem;
       }
     }
   </style>
@@ -143,31 +348,73 @@
 </head>
 <body>
 
-  <div class="chat-container">
-    <!-- Header -->
-    <header class="chat-header">
-      <h1>Mercedes-Benz Service Assistant</h1>
-      <p>Powered by Agentforce</p>
-    </header>
+  <!-- Status Bar (iPhone-style) -->
+  <div class="status-bar">
+    <div class="time" id="current-time">9:41</div>
+    <div class="status-icons">
+      <div class="status-icon">📶</div>
+      <div class="status-icon">📱</div>
+      <div class="status-icon">🔋</div>
+    </div>
+  </div>
 
-    <!-- Chat Content -->
-    <main class="chat-content">
-      <div class="chat-intro">
-        <h2>Welcome to Your Service Consultation</h2>
-        <p>Our Agentforce assistant is ready to help you with information about your upcoming service visit and loaner vehicle.</p>
-        <div class="vehicle-badge" id="vehicle-badge">
+  <!-- Background App Grid -->
+  <div class="app-grid-background">
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+    <div class="app-icon-placeholder"></div>
+  </div>
+
+  <!-- Main Start Screen Container -->
+  <div class="start-screen">
+
+    <!-- Agentforce App Card (Main Focus) -->
+    <div class="agentforce-app">
+
+      <!-- App Header -->
+      <div class="app-header">
+        <div class="app-icon-main">
+          <!-- Salesforce/Agentforce Logo Icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <h1 class="app-title">Agentforce</h1>
+        <p class="app-subtitle">Mercedes-Benz Service Assistant</p>
+        <div class="vehicle-tag" id="vehicle-badge">
           <!-- Vehicle name will be displayed here -->
         </div>
       </div>
 
-      <!-- Embedded Chat Container -->
-      <div class="chat-embedded-container">
+      <!-- Chat Window -->
+      <div class="chat-window">
+        <div class="chat-placeholder">
+          Your Agentforce assistant will appear here
+        </div>
         <!-- Salesforce Embedded Chat will load here -->
       </div>
-    </main>
+
+    </div>
+
   </div>
 
-  <!-- Display vehicle name from sessionStorage -->
+  <!-- Bottom Navigation (iPhone-style) -->
+  <div class="bottom-nav">
+    <div class="nav-icon active" title="Agentforce">🤖</div>
+    <div class="nav-icon" title="Home" onclick="window.location.href='/'">🏠</div>
+    <div class="nav-icon" title="Vehicles" onclick="window.location.href='/mercedes-configurator-main-page.html'">🚗</div>
+  </div>
+
+  <!-- Display vehicle name and update time -->
   <script type="text/javascript">
     // Display the vehicle name in the badge
     window.addEventListener('DOMContentLoaded', function() {
@@ -175,10 +422,21 @@
       const badgeEl = document.getElementById('vehicle-badge');
 
       if (badgeEl) {
-        badgeEl.textContent = 'Your Configuration: ' + vehicleName;
+        badgeEl.textContent = vehicleName;
       }
 
       console.log('Chat page loaded. Vehicle:', vehicleName);
+
+      // Update time display
+      function updateTime() {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        document.getElementById('current-time').textContent = hours + ':' + minutes;
+      }
+
+      updateTime();
+      setInterval(updateTime, 60000); // Update every minute
     });
   </script>
 
@@ -206,46 +464,6 @@
     };
   </script>
   <script type='text/javascript' src='https://storm-bcc563b31cafba.my.site.com/ESWheroku1762437960436/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
-
-  <!--
-    ========================================
-    UTILITY API - Automated Initial Message
-    ========================================
-  -->
-  <script type="text/javascript">
-    /**
-     * This event listener waits for the Embedded Messaging to be fully ready,
-     * then sends an automated welcome message from the agent perspective.
-     */
-    window.addEventListener("onEmbeddedMessagingReady", () => {
-      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-      console.log('✅ MIAW v2 is ready');
-      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-
-      // Access the utility API
-      const utilAPI = embeddedservice_bootstrap.utilAPI;
-
-      // Retrieve the vehicle name from sessionStorage
-      const vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
-      console.log('🚗 Vehicle name for message:', vehicleName);
-
-      // Compose the automated welcome message
-      const welcomeMessage = `Regarding your upcoming Mercedes-Benz Service Visit tomorrow, you will be receiving the ${vehicleName} as a loaner vehicle. If you have any further questions, feel free to ask!`;
-
-      console.log('📤 Sending automated welcome message...');
-
-      // Send the automated message
-      utilAPI.sendTextMessage(welcomeMessage)
-        .then(() => {
-          console.log('✅ Initial message sent successfully');
-          console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-        })
-        .catch((error) => {
-          console.error('❌ Error sending initial message:', error);
-          console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-        });
-    });
-  </script>
 
 </body>
 </html>
