@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <title>Mercedes-Benz Service Assistant | Agentforce</title>
+  <meta name="description" content="Connect with your Mercedes-Benz service assistant">
+
+  <!-- Data Cloud SDK -->
+  <script src="https://cdn.c360a.salesforce.com/beacon/c360a/0149e2eb-6832-4940-b9fd-b4c07f56e709/scripts/c360a.min.js"></script>
+  <script src="/data-cloud-sitemap.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* Chat-specific styles */
+    body {
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+    }
+
+    .chat-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .chat-header {
+      background: var(--color-primary-black);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .chat-header h1 {
+      color: white;
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+    }
+
+    .chat-header p {
+      margin: 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .chat-content {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .chat-intro {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: #f7fafc;
+      border-radius: 12px;
+    }
+
+    .chat-intro h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--color-primary-black);
+    }
+
+    .chat-intro p {
+      font-size: 1rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .vehicle-badge {
+      display: inline-block;
+      background: var(--color-accent-blue);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    /* Chat embedded container */
+    .chat-embedded-container {
+      min-height: 500px;
+      width: 100%;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .chat-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .chat-content {
+        padding: 1rem;
+      }
+    }
+  </style>
+
+  <!-- Pre-chat API Script - Sets vehicleName as hidden field -->
+  <script type="text/javascript">
+    /**
+     * This function is automatically called when the pre-chat API is ready.
+     * It retrieves the vehicle name from sessionStorage and passes it to Salesforce.
+     */
+    function prechatAPI_ready() {
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      console.log('🔌 Pre-chat API is ready');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Get reference to the pre-chat API
+      let prechatAPI = embeddedservice_bootstrap.prechatAPI;
+
+      // Retrieve the vehicle name from sessionStorage
+      let lastVehicle = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
+      console.log('📱 Retrieved vehicle from sessionStorage:', lastVehicle);
+
+      // Define hidden fields to pass to Salesforce
+      let hiddenFields = {
+        "vehicleName": lastVehicle
+      };
+
+      try {
+        // Set the hidden pre-chat fields
+        prechatAPI.setHiddenPrechatFields(hiddenFields);
+        console.log('✅ Pre-chat fields set successfully:', hiddenFields);
+      } catch (error) {
+        console.error('❌ Error setting hidden pre-chat fields:', error);
+      }
+
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+    }
+  </script>
+</head>
+<body>
+
+  <div class="chat-container">
+    <!-- Header -->
+    <header class="chat-header">
+      <h1>Mercedes-Benz Service Assistant</h1>
+      <p>Powered by Agentforce</p>
+    </header>
+
+    <!-- Chat Content -->
+    <main class="chat-content">
+      <div class="chat-intro">
+        <h2>Welcome to Your Service Consultation</h2>
+        <p>Our Agentforce assistant is ready to help you with information about your upcoming service visit and loaner vehicle.</p>
+        <div class="vehicle-badge" id="vehicle-badge">
+          <!-- Vehicle name will be displayed here -->
+        </div>
+      </div>
+
+      <!-- Embedded Chat Container -->
+      <div class="chat-embedded-container">
+        <!-- Salesforce Embedded Chat will load here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Display vehicle name from sessionStorage -->
+  <script type="text/javascript">
+    // Display the vehicle name in the badge
+    window.addEventListener('DOMContentLoaded', function() {
+      const vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
+      const badgeEl = document.getElementById('vehicle-badge');
+
+      if (badgeEl) {
+        badgeEl.textContent = 'Your Configuration: ' + vehicleName;
+      }
+
+      console.log('Chat page loaded. Vehicle:', vehicleName);
+    });
+  </script>
+
+  <!--
+    ========================================
+    SALESFORCE MIAW ENHANCED CHAT V2 SNIPPET
+    ========================================
+  -->
+  <script type='text/javascript'>
+    function initEmbeddedMessaging() {
+      try {
+        embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+        embeddedservice_bootstrap.init(
+          '00DWs00000Gpp8v',
+          'heroku',
+          'https://storm-bcc563b31cafba.my.site.com/ESWheroku1762437960436',
+          {
+            scrt2URL: 'https://storm-bcc563b31cafba.my.salesforce-scrt.com'
+          }
+        );
+      } catch (err) {
+        console.error('Error loading Embedded Messaging: ', err);
+      }
+    };
+  </script>
+  <script type='text/javascript' src='https://storm-bcc563b31cafba.my.site.com/ESWheroku1762437960436/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+  <!--
+    ========================================
+    UTILITY API - Automated Initial Message
+    ========================================
+  -->
+  <script type="text/javascript">
+    /**
+     * This event listener waits for the Embedded Messaging to be fully ready,
+     * then sends an automated welcome message from the agent perspective.
+     */
+    window.addEventListener("onEmbeddedMessagingReady", () => {
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      console.log('✅ MIAW v2 is ready');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Access the utility API
+      const utilAPI = embeddedservice_bootstrap.utilAPI;
+
+      // Retrieve the vehicle name from sessionStorage
+      const vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
+      console.log('🚗 Vehicle name for message:', vehicleName);
+
+      // Compose the automated welcome message
+      const welcomeMessage = `Regarding your upcoming Mercedes-Benz Service Visit tomorrow, you will be receiving the ${vehicleName} as a loaner vehicle. If you have any further questions, feel free to ask!`;
+
+      console.log('📤 Sending automated welcome message...');
+
+      // Send the automated message
+      utilAPI.sendTextMessage(welcomeMessage)
+        .then(() => {
+          console.log('✅ Initial message sent successfully');
+          console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+        })
+        .catch((error) => {
+          console.error('❌ Error sending initial message:', error);
+          console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+        });
+    });
+  </script>
+
+</body>
+</html>

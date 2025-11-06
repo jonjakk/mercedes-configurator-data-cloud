@@ -286,13 +286,17 @@ window.addEventListener('DOMContentLoaded', function() {
       const carName = primaryButton ? primaryButton.getAttribute('data-car-name') : 'Mercedes-Benz Vehicle';
       console.log('Save Configuration button found for:', carName);
 
-      // Add click listener for Save Configuration
+      // Add click listener for End Configuration (formerly Save Configuration)
       secondaryButton.addEventListener('click', function(event) {
         event.preventDefault(); // Prevent default action
         console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-        console.log('💾 Save Configuration Button Clicked');
+        console.log('💾 End Configuration Button Clicked');
         console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
         console.log('🚗 Vehicle:', carName);
+
+        // IMPORTANT: Save vehicle name to sessionStorage for agent chat page
+        sessionStorage.setItem('lastConfiguredVehicle', carName);
+        console.log('✅ Vehicle name saved to sessionStorage:', carName);
 
         // Send Vehicle Purchase Intent event to Data Cloud
         if (typeof SalesforceInteractions !== 'undefined') {
