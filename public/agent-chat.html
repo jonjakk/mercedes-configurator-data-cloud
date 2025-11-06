@@ -14,299 +14,368 @@
   <link rel="stylesheet" href="/style.css">
 
   <style>
-    /* iPhone/PC Start Screen Aesthetic */
+    /* Elegant Black & White Gradient - Guiding to Bottom Right */
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
-      overflow: hidden;
-      height: 100vh;
+      min-height: 100vh;
       width: 100vw;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
-      background-size: 400% 400%;
-      animation: gradientShift 15s ease infinite;
+      overflow-x: hidden;
       position: relative;
+
+      /* Primary diagonal gradient from top-left (white) to bottom-right (black) */
+      background: linear-gradient(135deg,
+        #ffffff 0%,
+        #f5f5f5 15%,
+        #e0e0e0 30%,
+        #bdbdbd 45%,
+        #757575 60%,
+        #424242 75%,
+        #212121 90%,
+        #000000 100%
+      );
+
+      background-attachment: fixed;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Overlay for depth */
+    /* Additional radial gradient overlay to emphasize bottom-right */
     body::before {
       content: '';
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 0;
       right: 0;
       bottom: 0;
-      background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      background: radial-gradient(
+        ellipse at bottom right,
+        rgba(0, 0, 0, 0.5) 0%,
+        transparent 60%
+      );
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Main Container */
-    .start-screen {
-      position: relative;
-      height: 100vh;
-      width: 100vw;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      z-index: 2;
-    }
-
-    /* Time Display (iPhone-style) */
-    .status-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: white;
-      font-size: 0.9rem;
-      font-weight: 500;
-      backdrop-filter: blur(20px);
-      background: rgba(255, 255, 255, 0.1);
-      z-index: 10;
-    }
-
-    .time {
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .status-icons {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .status-icon {
-      width: 16px;
-      height: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Main App Icon Grid Background */
-    .app-grid-background {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-gap: 1.5rem;
-      padding: 6rem 2rem 2rem;
-      opacity: 0.15;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .app-icon-placeholder {
-      aspect-ratio: 1;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 22%;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Center App Card (Agentforce) */
-    .agentforce-app {
-      position: relative;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(40px) saturate(180%);
-      border-radius: 32px;
-      padding: 2.5rem;
-      max-width: 900px;
-      width: 90%;
-      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3),
-                  0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-      animation: floatIn 0.6s ease-out;
-      z-index: 5;
-    }
-
-    @keyframes floatIn {
-      from {
-        opacity: 0;
-        transform: translateY(30px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .app-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .app-icon-main {
-      width: 100px;
-      height: 100px;
-      background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
-      border-radius: 22%;
-      margin: 0 auto 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 40px rgba(1, 118, 211, 0.4);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .app-icon-main::before {
+    /* Subtle animated spotlight effect pointing to bottom-right */
+    body::after {
       content: '';
-      position: absolute;
+      position: fixed;
       top: -50%;
       left: -50%;
       width: 200%;
       height: 200%;
-      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-      transform: rotate(45deg);
-      animation: shine 3s infinite;
+      background: radial-gradient(
+        ellipse at 80% 80%,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 40%
+      );
+      animation: subtlePulse 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    @keyframes shine {
-      0%, 100% { transform: translateX(-100%) rotate(45deg); }
-      50% { transform: translateX(100%) rotate(45deg); }
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
     }
 
-    .app-icon-main svg {
-      width: 55px;
-      height: 55px;
-      fill: white;
-    }
-
-    .app-title {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #032d60;
-      margin: 0 0 0.5rem 0;
-      letter-spacing: -0.5px;
-    }
-
-    .app-subtitle {
-      font-size: 1rem;
-      color: #666;
-      margin: 0 0 0.5rem 0;
-      font-weight: 500;
-    }
-
-    .vehicle-tag {
-      display: inline-block;
-      background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
-      color: white;
-      padding: 0.5rem 1.25rem;
-      border-radius: 20px;
-      font-weight: 600;
-      margin-top: 0.75rem;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 12px rgba(1, 118, 211, 0.3);
-    }
-
-    /* Chat Container */
-    .chat-window {
-      margin-top: 2rem;
-      min-height: 400px;
-      max-height: 500px;
-      background: #f9fafb;
-      border-radius: 24px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) inset;
-      overflow: hidden;
-    }
-
-    .chat-placeholder {
-      text-align: center;
-      color: #999;
-      padding: 3rem 1rem;
-      font-size: 0.95rem;
-    }
-
-    /* Bottom Navigation (iPhone-style) */
-    .bottom-nav {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 1.5rem;
+    /* Main container */
+    .content-wrapper {
+      position: relative;
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
-      gap: 2rem;
-      backdrop-filter: blur(20px);
-      background: rgba(255, 255, 255, 0.1);
-      z-index: 10;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 3rem 2rem 2rem;
+      z-index: 2;
     }
 
-    .nav-icon {
-      width: 50px;
-      height: 50px;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
+    /* Header section - positioned top-left */
+    .header-section {
+      max-width: 600px;
+      margin-bottom: 2rem;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-mark {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-mark svg {
+      width: 35px;
+      height: 35px;
+      fill: #212121;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h1 strong {
+      font-weight: 700;
+      display: block;
+      background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: #bdbdbd;
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Vehicle badge */
+    .vehicle-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
       backdrop-filter: blur(10px);
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      font-weight: 500;
     }
 
-    .nav-icon:hover {
-      background: rgba(255, 255, 255, 0.5);
-      transform: scale(1.1);
+    .vehicle-info::before {
+      content: '🚗';
+      font-size: 1.2rem;
     }
 
-    .nav-icon.active {
-      background: rgba(255, 255, 255, 0.6);
+    /* Direction indicator - subtle visual guide to bottom-right */
+    .direction-flow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.15;
     }
 
-    /* Responsive Design */
+    .flow-line {
+      position: absolute;
+      background: linear-gradient(135deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%
+      );
+      transform: rotate(45deg);
+      animation: flowAnimation 3s ease-in-out infinite;
+    }
+
+    .flow-line:nth-child(1) {
+      width: 2px;
+      height: 200%;
+      top: -50%;
+      left: 20%;
+      animation-delay: 0s;
+    }
+
+    .flow-line:nth-child(2) {
+      width: 2px;
+      height: 200%;
+      top: -50%;
+      left: 40%;
+      animation-delay: 1s;
+    }
+
+    .flow-line:nth-child(3) {
+      width: 2px;
+      height: 200%;
+      top: -50%;
+      left: 60%;
+      animation-delay: 2s;
+    }
+
+    @keyframes flowAnimation {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) translateY(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(45deg) translateY(100px);
+      }
+    }
+
+    /* Instruction text - positioned to guide eye to bottom-right */
+    .instruction-section {
+      position: absolute;
+      bottom: 8rem;
+      right: 2rem;
+      max-width: 320px;
+      text-align: right;
+      animation: fadeInUp 1.2s ease-out 0.5s both;
+      z-index: 2;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .instruction-section p {
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      color: #e0e0e0;
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .instruction-section .cta-text {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Arrow indicator pointing to bottom-right corner */
+    .arrow-indicator {
+      display: inline-block;
+      font-size: 2rem;
+      color: #ffffff;
+      animation: bounceArrow 2s ease-in-out infinite;
+      margin-top: 0.5rem;
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+      50% {
+        transform: translate(10px, 10px);
+        opacity: 0.6;
+      }
+    }
+
+    /* Back navigation - subtle top-left */
+    .back-nav {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      z-index: 10;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateX(-4px);
+    }
+
+    /* Responsive adjustments */
     @media (max-width: 768px) {
-      .agentforce-app {
-        padding: 1.5rem;
-        width: 95%;
-        border-radius: 24px;
+      .content-wrapper {
+        padding: 2rem 1.5rem;
+        justify-content: center;
       }
 
-      .app-icon-main {
-        width: 80px;
-        height: 80px;
+      .header-section {
+        max-width: 100%;
       }
 
-      .app-icon-main svg {
-        width: 45px;
-        height: 45px;
+      .instruction-section {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        text-align: center;
+        max-width: 100%;
+        margin-top: 3rem;
       }
 
-      .app-title {
-        font-size: 1.5rem;
+      .arrow-indicator {
+        display: block;
+        text-align: center;
+        transform: rotate(90deg);
       }
 
-      .chat-window {
-        min-height: 300px;
-        max-height: 400px;
+      @keyframes bounceArrow {
+        0%, 100% {
+          transform: rotate(90deg) translateY(0);
+          opacity: 1;
+        }
+        50% {
+          transform: rotate(90deg) translateY(10px);
+          opacity: 0.6;
+        }
       }
 
-      .app-grid-background {
-        grid-template-columns: repeat(3, 1fr);
-        padding: 5rem 1rem 1rem;
+      .back-nav {
+        top: 1rem;
+        left: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
       }
     }
   </style>
@@ -348,75 +417,58 @@
 </head>
 <body>
 
-  <!-- Status Bar (iPhone-style) -->
-  <div class="status-bar">
-    <div class="time" id="current-time">9:41</div>
-    <div class="status-icons">
-      <div class="status-icon">📶</div>
-      <div class="status-icon">📱</div>
-      <div class="status-icon">🔋</div>
-    </div>
+  <!-- Directional flow lines -->
+  <div class="direction-flow">
+    <div class="flow-line"></div>
+    <div class="flow-line"></div>
+    <div class="flow-line"></div>
   </div>
 
-  <!-- Background App Grid -->
-  <div class="app-grid-background">
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-    <div class="app-icon-placeholder"></div>
-  </div>
+  <!-- Back Navigation -->
+  <nav class="back-nav">
+    <a href="/mercedes-configurator-main-page.html" class="back-link">
+      ← Back to Vehicles
+    </a>
+  </nav>
 
-  <!-- Main Start Screen Container -->
-  <div class="start-screen">
+  <!-- Main Content Wrapper -->
+  <div class="content-wrapper">
 
-    <!-- Agentforce App Card (Main Focus) -->
-    <div class="agentforce-app">
-
-      <!-- App Header -->
-      <div class="app-header">
-        <div class="app-icon-main">
-          <!-- Salesforce/Agentforce Logo Icon -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-          </svg>
-        </div>
-        <h1 class="app-title">Agentforce</h1>
-        <p class="app-subtitle">Mercedes-Benz Service Assistant</p>
-        <div class="vehicle-tag" id="vehicle-badge">
-          <!-- Vehicle name will be displayed here -->
-        </div>
+    <!-- Header Section (Top-Left) -->
+    <header class="header-section">
+      <div class="logo-mark">
+        <!-- Agentforce Icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
       </div>
 
-      <!-- Chat Window -->
-      <div class="chat-window">
-        <div class="chat-placeholder">
-          Your Agentforce assistant will appear here
-        </div>
-        <!-- Salesforce Embedded Chat will load here -->
-      </div>
+      <h1>
+        Your Personal
+        <strong>Agentforce Assistant</strong>
+      </h1>
 
+      <p class="subtitle">
+        Connect with intelligent service support powered by Salesforce Agentforce.
+        Get instant answers about your Mercedes-Benz configuration and service.
+      </p>
+
+      <div class="vehicle-info" id="vehicle-badge">
+        <!-- Vehicle name will be displayed here -->
+      </div>
+    </header>
+
+    <!-- Instruction Section (Bottom-Right) -->
+    <div class="instruction-section">
+      <p>Ready to assist you with:</p>
+      <p class="cta-text">Service questions, vehicle details, and configuration support</p>
+      <div class="arrow-indicator">↘</div>
     </div>
 
   </div>
 
-  <!-- Bottom Navigation (iPhone-style) -->
-  <div class="bottom-nav">
-    <div class="nav-icon active" title="Agentforce">🤖</div>
-    <div class="nav-icon" title="Home" onclick="window.location.href='/'">🏠</div>
-    <div class="nav-icon" title="Vehicles" onclick="window.location.href='/mercedes-configurator-main-page.html'">🚗</div>
-  </div>
-
-  <!-- Display vehicle name and update time -->
+  <!-- Display vehicle name from sessionStorage -->
   <script type="text/javascript">
-    // Display the vehicle name in the badge
     window.addEventListener('DOMContentLoaded', function() {
       const vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
       const badgeEl = document.getElementById('vehicle-badge');
@@ -426,17 +478,6 @@
       }
 
       console.log('Chat page loaded. Vehicle:', vehicleName);
-
-      // Update time display
-      function updateTime() {
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = now.getMinutes().toString().padStart(2, '0');
-        document.getElementById('current-time').textContent = hours + ':' + minutes;
-      }
-
-      updateTime();
-      setInterval(updateTime, 60000); // Update every minute
     });
   </script>
 
