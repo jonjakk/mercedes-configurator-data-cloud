@@ -627,10 +627,18 @@
     // Initialize
     updatePrice();
 
-    // Save vehicle name to sessionStorage when "End Configuration" is clicked
+    // Save vehicle name and price to sessionStorage when "End Configuration" is clicked
     document.querySelector('.btn-secondary').addEventListener('click', function() {
+      // Calculate total price
+      let total = basePrice;
+      selectedOptions.forEach(opt => {
+        total += opt.price;
+      });
+
       sessionStorage.setItem('lastConfiguredVehicle', 'G 580 mit EQ Technologie');
+      sessionStorage.setItem('lastConfiguredPrice', '€' + total.toLocaleString());
       console.log('Vehicle name saved to sessionStorage: G 580 mit EQ Technologie');
+      console.log('Vehicle price saved to sessionStorage: €' + total.toLocaleString());
     });
   </script>
 

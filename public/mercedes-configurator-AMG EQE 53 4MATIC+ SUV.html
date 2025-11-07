@@ -637,10 +637,18 @@
     // Initialize
     updatePrice();
 
-    // Save vehicle name to sessionStorage when "End Configuration" is clicked
+    // Save vehicle name and price to sessionStorage when "End Configuration" is clicked
     document.querySelector('.btn-secondary').addEventListener('click', function() {
+      // Calculate total price
+      let total = basePrice;
+      selectedOptions.forEach(opt => {
+        total += opt.price;
+      });
+
       sessionStorage.setItem('lastConfiguredVehicle', 'AMG EQE 53 4MATIC+ SUV');
+      sessionStorage.setItem('lastConfiguredPrice', '€' + total.toLocaleString());
       console.log('Vehicle name saved to sessionStorage: AMG EQE 53 4MATIC+ SUV');
+      console.log('Vehicle price saved to sessionStorage: €' + total.toLocaleString());
     });
   </script>
 
