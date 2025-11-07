@@ -27,48 +27,6 @@
   <!-- Pre-chat API Script - Sets vehicleName, deviceId, and vehiclePrice as hidden fields -->
   <script type="text/javascript">
     /**
-     * This function is automatically called when the pre-chat API is ready.
-     * It retrieves vehicle data from sessionStorage and passes it to Salesforce.
-     */
-    function prechatAPI_ready() {
-      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-      console.log('🔌 Pre-chat API is ready');
-      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-
-      // Get reference to the pre-chat API
-      let prechatAPI = embeddedservice_bootstrap.prechatAPI;
-
-      // Retrieve the vehicle name from sessionStorage
-      let vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
-      console.log('📱 Retrieved vehicle from sessionStorage:', vehicleName);
-
-      // Retrieve vehicle price from sessionStorage
-      let vehiclePrice = sessionStorage.getItem('lastConfiguredPrice') || "Not configured";
-      console.log('💰 Retrieved price from sessionStorage:', vehiclePrice);
-
-      // Get or generate device ID
-      let deviceId = getOrCreateDeviceId();
-      console.log('🔑 Device ID:', deviceId);
-
-      // Define hidden fields to pass to Salesforce
-      let hiddenFields = {
-        "vehicleName": vehicleName,
-        "deviceId": deviceId,
-        "vehiclePrice": vehiclePrice
-      };
-
-      try {
-        // Set the hidden pre-chat fields
-        prechatAPI.setHiddenPrechatFields(hiddenFields);
-        console.log('✅ Pre-chat fields set successfully:', hiddenFields);
-      } catch (error) {
-        console.error('❌ Error setting hidden pre-chat fields:', error);
-      }
-
-      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-    }
-
-    /**
      * Generate or retrieve a unique device ID
      * This persists across sessions using localStorage
      */
@@ -86,6 +44,56 @@
 
       return deviceId;
     }
+
+    /**
+     * This function is automatically called when the pre-chat API is ready.
+     * It retrieves vehicle data from sessionStorage and passes it to Salesforce.
+     */
+    function prechatAPI_ready() {
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      console.log('🔌 [prechatAPI_ready] Pre-chat API is ready');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Get reference to the pre-chat API
+      let prechatAPI = embeddedservice_bootstrap.prechatAPI;
+
+      // Retrieve the vehicle name from sessionStorage
+      let vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
+      console.log('📱 [prechatAPI_ready] Retrieved vehicleName from sessionStorage:', vehicleName);
+
+      // Retrieve vehicle price from sessionStorage
+      let vehiclePrice = sessionStorage.getItem('lastConfiguredPrice') || "Not configured";
+      console.log('💰 [prechatAPI_ready] Retrieved vehiclePrice from sessionStorage:', vehiclePrice);
+
+      // Get or generate device ID
+      let deviceId = getOrCreateDeviceId();
+      console.log('🔑 [prechatAPI_ready] Device ID:', deviceId);
+
+      // Define hidden fields to pass to Salesforce
+      let hiddenFields = {
+        "vehicleName": vehicleName,
+        "deviceId": deviceId,
+        "vehiclePrice": vehiclePrice
+      };
+
+      console.log('📦 [prechatAPI_ready] Hidden fields object structure:', JSON.stringify(hiddenFields, null, 2));
+      console.log('📦 [prechatAPI_ready] Field names being sent:', Object.keys(hiddenFields));
+
+      try {
+        // Set the hidden pre-chat fields
+        prechatAPI.setHiddenPrechatFields(hiddenFields);
+        console.log('✅ [prechatAPI_ready] Pre-chat fields set successfully');
+
+        // Verify the API exists
+        console.log('🔍 [prechatAPI_ready] prechatAPI object:', typeof prechatAPI);
+        console.log('🔍 [prechatAPI_ready] setHiddenPrechatFields method:', typeof prechatAPI.setHiddenPrechatFields);
+      } catch (error) {
+        console.error('❌ [prechatAPI_ready] Error setting hidden pre-chat fields:', error);
+        console.error('❌ [prechatAPI_ready] Error stack:', error.stack);
+      }
+
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+    }
   </script>
 </head>
 <body>
@@ -98,6 +106,7 @@
   <script type='text/javascript'>
     function initEmbeddedMessaging() {
       try {
+        console.log('🔧 [initEmbeddedMessaging] Initializing Embedded Messaging...');
         embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
         embeddedservice_bootstrap.init(
@@ -108,57 +117,129 @@
             scrt2URL: 'https://storm-bcc563b31cafba.my.salesforce-scrt.com'
           }
         );
+        console.log('✅ [initEmbeddedMessaging] Embedded Messaging initialized');
       } catch (err) {
-        console.error('Error loading Embedded Messaging: ', err);
+        console.error('❌ [initEmbeddedMessaging] Error loading Embedded Messaging: ', err);
       }
     };
   </script>
   <script type='text/javascript' src='https://storm-bcc563b31cafba.my.site.com/ESWheroku1762437960436/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
-  <!-- Auto-launch chat and set additional fields -->
+  <!-- Event listeners for Embedded Messaging lifecycle -->
   <script type="text/javascript">
     /**
      * Event listener for when Embedded Messaging is fully ready
-     * This automatically launches the chat window and ensures all data is sent
+     * This is when we can set pre-chat fields
      */
     window.addEventListener("onEmbeddedMessagingReady", () => {
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-      console.log('✅ Received the onEmbeddedMessagingReady event');
+      console.log('✅ [onEmbeddedMessagingReady] Received the onEmbeddedMessagingReady event');
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Set shouldOpenLinksInSameTab setting
+      try {
+        embeddedservice_bootstrap.settings.shouldOpenLinksInSameTab = true;
+        console.log('✅ [onEmbeddedMessagingReady] Set shouldOpenLinksInSameTab = true');
+      } catch (error) {
+        console.error('❌ [onEmbeddedMessagingReady] Error setting shouldOpenLinksInSameTab:', error);
+      }
 
       // Get vehicle data from sessionStorage
       let vehicleName = sessionStorage.getItem('lastConfiguredVehicle') || "Mercedes-Benz";
       let vehiclePrice = sessionStorage.getItem('lastConfiguredPrice') || "Not configured";
       let deviceId = getOrCreateDeviceId();
 
-      console.log('📊 Sending data to Salesforce:');
-      console.log('   Vehicle Name:', vehicleName);
-      console.log('   Device ID:', deviceId);
-      console.log('   Vehicle Price:', vehiclePrice);
+      console.log('📊 [onEmbeddedMessagingReady] Sending data to Salesforce:');
+      console.log('   ├─ vehicleName:', vehicleName);
+      console.log('   ├─ deviceId:', deviceId);
+      console.log('   └─ vehiclePrice:', vehiclePrice);
 
-      // Set hidden pre-chat fields (additional call to ensure data is sent)
-      try {
-        embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
-          "vehicleName": vehicleName,
-          "deviceId": deviceId,
-          "vehiclePrice": vehiclePrice
-        });
-        console.log('✅ Hidden pre-chat fields set via onEmbeddedMessagingReady');
-      } catch (error) {
-        console.error('❌ Error setting fields in onEmbeddedMessagingReady:', error);
-      }
+      // Verify sessionStorage contents
+      console.log('🗄️ [onEmbeddedMessagingReady] SessionStorage contents:');
+      console.log('   ├─ lastConfiguredVehicle:', sessionStorage.getItem('lastConfiguredVehicle'));
+      console.log('   └─ lastConfiguredPrice:', sessionStorage.getItem('lastConfiguredPrice'));
 
-      // Auto-launch the chat window
+      // Verify localStorage contents
+      console.log('🗄️ [onEmbeddedMessagingReady] LocalStorage contents:');
+      console.log('   └─ deviceId:', localStorage.getItem('deviceId'));
+
+      // Define hidden fields object
+      const hiddenFields = {
+        "vehicleName": vehicleName,
+        "deviceId": deviceId,
+        "vehiclePrice": vehiclePrice
+      };
+
+      console.log('📦 [onEmbeddedMessagingReady] Hidden fields object:');
+      console.log(JSON.stringify(hiddenFields, null, 2));
+      console.log('📦 [onEmbeddedMessagingReady] Field names:', Object.keys(hiddenFields).join(', '));
+      console.log('📦 [onEmbeddedMessagingReady] Field values:', Object.values(hiddenFields));
+
+      // Verify API availability
+      console.log('🔍 [onEmbeddedMessagingReady] API Availability Check:');
+      console.log('   ├─ embeddedservice_bootstrap exists:', typeof embeddedservice_bootstrap !== 'undefined');
+      console.log('   ├─ prechatAPI exists:', typeof embeddedservice_bootstrap.prechatAPI !== 'undefined');
+      console.log('   ├─ setHiddenPrechatFields exists:', typeof embeddedservice_bootstrap.prechatAPI?.setHiddenPrechatFields !== 'undefined');
+      console.log('   └─ utilAPI exists:', typeof embeddedservice_bootstrap.utilAPI !== 'undefined');
+
+      // Set hidden pre-chat fields
       try {
-        console.log('🚀 Auto-launching chat window...');
-        embeddedservice_bootstrap.utilAPI.launchChat();
-        console.log('✅ Chat window launched successfully');
+        embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields(hiddenFields);
+        console.log('✅ [onEmbeddedMessagingReady] Hidden pre-chat fields set successfully via onEmbeddedMessagingReady');
       } catch (error) {
-        console.error('❌ Error launching chat:', error);
+        console.error('❌ [onEmbeddedMessagingReady] Error setting fields:', error);
+        console.error('❌ [onEmbeddedMessagingReady] Error details:', error.message);
+        console.error('❌ [onEmbeddedMessagingReady] Error stack:', error.stack);
       }
 
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
     });
+
+    /**
+     * Event listener for when the chat button is created
+     * This is the CORRECT time to call launchChat()
+     */
+    window.addEventListener("onEmbeddedMessagingButtonCreated", () => {
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      console.log('✅ [onEmbeddedMessagingButtonCreated] Chat button created event received');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Verify utilAPI is available
+      console.log('🔍 [onEmbeddedMessagingButtonCreated] Checking utilAPI availability...');
+      console.log('   ├─ embeddedservice_bootstrap exists:', typeof embeddedservice_bootstrap !== 'undefined');
+      console.log('   ├─ utilAPI exists:', typeof embeddedservice_bootstrap.utilAPI !== 'undefined');
+      console.log('   └─ launchChat exists:', typeof embeddedservice_bootstrap.utilAPI?.launchChat !== 'undefined');
+
+      // Auto-launch the chat window
+      try {
+        console.log('🚀 [onEmbeddedMessagingButtonCreated] Auto-launching chat window...');
+        embeddedservice_bootstrap.utilAPI.launchChat();
+        console.log('✅ [onEmbeddedMessagingButtonCreated] Chat window launched successfully');
+      } catch (error) {
+        console.error('❌ [onEmbeddedMessagingButtonCreated] Error launching chat:', error);
+        console.error('❌ [onEmbeddedMessagingButtonCreated] Error message:', error.message);
+        console.error('❌ [onEmbeddedMessagingButtonCreated] Error stack:', error.stack);
+      }
+
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+    });
+
+    /**
+     * Additional event listeners for debugging
+     */
+    window.addEventListener("onEmbeddedMessagingIconClicked", () => {
+      console.log('👆 [onEmbeddedMessagingIconClicked] Chat icon clicked by user');
+    });
+
+    window.addEventListener("onEmbeddedMessagingConversationStart", () => {
+      console.log('💬 [onEmbeddedMessagingConversationStart] Conversation started');
+    });
+
+    // Log when page loads
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    console.log('📄 [Page Load] agent-chat.html loaded');
+    console.log('📄 [Page Load] Waiting for Embedded Messaging events...');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
   </script>
 
 </body>
