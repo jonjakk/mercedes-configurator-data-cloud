@@ -27,19 +27,92 @@
   <!-- Pre-chat API Script - Sets vehicleName, deviceId, and vehiclePrice as hidden fields -->
   <script type="text/javascript">
     /**
-     * Generate or retrieve a unique device ID
-     * This persists across sessions using localStorage
+     * Find and retrieve the Salesforce DataCloud Device ID
+     * Checks multiple SDK access points to find the anonymous ID
+     * @returns {string | null} The device ID or null if not found
+     */
+    function findDataCloudDeviceId() {
+      let deviceId = null;
+
+      try {
+        console.log('🔍 [findDataCloudDeviceId] Attempting to find DataCloud Device ID...');
+
+        // Method 1: Standard DataCloud SDK
+        if (typeof SalesforceInteractions !== 'undefined' &&
+            typeof SalesforceInteractions.getAnonymousId === 'function') {
+
+          deviceId = SalesforceInteractions.getAnonymousId();
+          if (deviceId && deviceId !== 'undefined' && deviceId.length > 0) {
+            console.log('✅ [findDataCloudDeviceId] Found ID via SalesforceInteractions.getAnonymousId()');
+            console.log('   Device ID:', deviceId);
+            return deviceId;
+          }
+        } else {
+          console.log('⚠️ [findDataCloudDeviceId] SalesforceInteractions.getAnonymousId() not available');
+        }
+
+        // Method 2: Alternative window.getSalesforceInteractions()
+        if (typeof window.getSalesforceInteractions === 'function') {
+          const sdk = window.getSalesforceInteractions();
+          deviceId = sdk.getAnonymousId();
+          if (deviceId && deviceId !== 'undefined' && deviceId.length > 0) {
+            console.log('✅ [findDataCloudDeviceId] Found ID via window.getSalesforceInteractions()');
+            console.log('   Device ID:', deviceId);
+            return deviceId;
+          }
+        } else {
+          console.log('⚠️ [findDataCloudDeviceId] window.getSalesforceInteractions() not available');
+        }
+
+        // Method 3: Alternative window._SalesforceInteractions
+        if (window._SalesforceInteractions &&
+            typeof window._SalesforceInteractions.getAnonymousId === 'function') {
+
+          deviceId = window._SalesforceInteractions.getAnonymousId();
+          if (deviceId && deviceId !== 'undefined' && deviceId.length > 0) {
+            console.log('✅ [findDataCloudDeviceId] Found ID via window._SalesforceInteractions.getAnonymousId()');
+            console.log('   Device ID:', deviceId);
+            return deviceId;
+          }
+        } else {
+          console.log('⚠️ [findDataCloudDeviceId] window._SalesforceInteractions not available');
+        }
+
+      } catch (error) {
+        console.error('❌ [findDataCloudDeviceId] Error while trying to find DataCloud ID:', error);
+        console.error('   Error message:', error.message);
+        return null;
+      }
+
+      // If all methods fail, return null
+      console.log('❌ [findDataCloudDeviceId] DataCloud Device ID not found via any method');
+      return null;
+    }
+
+    /**
+     * Get Device ID - tries DataCloud SDK first, falls back to localStorage
+     * @returns {string} The device ID
      */
     function getOrCreateDeviceId() {
-      let deviceId = localStorage.getItem('deviceId');
+      // First, try to get the device ID from DataCloud SDK
+      let deviceId = findDataCloudDeviceId();
+
+      if (deviceId) {
+        console.log('✅ [getOrCreateDeviceId] Using DataCloud Device ID:', deviceId);
+        return deviceId;
+      }
+
+      // Fallback: use localStorage
+      console.log('⚠️ [getOrCreateDeviceId] DataCloud ID not available, using localStorage fallback');
+      deviceId = localStorage.getItem('deviceId');
 
       if (!deviceId) {
         // Generate a new UUID-like device ID
-        deviceId = 'device-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        deviceId = 'fallback-device-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
         localStorage.setItem('deviceId', deviceId);
-        console.log('🆕 Generated new device ID:', deviceId);
+        console.log('🆕 [getOrCreateDeviceId] Generated new fallback device ID:', deviceId);
       } else {
-        console.log('♻️ Using existing device ID:', deviceId);
+        console.log('♻️ [getOrCreateDeviceId] Using existing fallback device ID:', deviceId);
       }
 
       return deviceId;
